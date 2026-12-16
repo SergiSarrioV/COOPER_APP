@@ -1,0 +1,903 @@
+{
+  "common": {
+    "appName": "COOPER",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "registro": "Log",
+      "hierarchy": "Ladder",
+      "ajustes": "Settings"
+    },
+    "period": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    },
+    "datePicker": {
+      "open": "Choose date",
+      "close": "Close the calendar",
+      "title": "Choose date",
+      "done": "Done"
+    },
+    "a11y": {
+      "monthSelector": "Month selector",
+      "selectMonth": "View {{month}}",
+      "periodSelector": "Period selector"
+    }
+  },
+  "finance": {
+    "categories": {
+      "salario": "Salary",
+      "negocio": "Business",
+      "inversiones": "Investments",
+      "otrosIngresos": "Other income",
+      "vivienda": "Housing",
+      "alimentacion": "Food",
+      "transporte": "Transport",
+      "servicios": "Utilities",
+      "ocio": "Leisure",
+      "salud": "Health",
+      "educacion": "Education",
+      "deuda": "Debt",
+      "otrosGastos": "Other expenses",
+      "ahorro": "Savings",
+      "inversionAhorro": "Investment",
+      "retiroAhorro": "Savings withdrawal"
+    },
+    "currencies": {
+      "NOK": "Norwegian krone",
+      "EUR": "Euro",
+      "USD": "US dollar",
+      "GBP": "British pound",
+      "MXN": "Mexican peso",
+      "BRL": "Brazilian real",
+      "PEN": "Peruvian sol",
+      "ARS": "Argentine peso",
+      "COP": "Colombian peso",
+      "CLP": "Chilean peso"
+    }
+  },
+  "hierarchy": {
+    "title": "Ladder",
+    "currentLevel": "Level {{index}} of 5",
+    "empty": {
+      "title": "Start here",
+      "body": "Salary and expenses to see your level.",
+      "cta": "Add"
+    },
+    "levels": {
+      "starterCushion": {
+        "name": "Starter cushion",
+        "description": "Set aside {{amount}} for surprises."
+      },
+      "expensiveDebts": {
+        "name": "Expensive debts",
+        "description": "Clear debts over 8% APR."
+      },
+      "emergencyFund": {
+        "name": "Emergency fund",
+        "description": "6 months of essential expenses."
+      },
+      "future": {
+        "name": "Future",
+        "description": "Invest or save for retirement each month."
+      },
+      "goals": {
+        "name": "Goals",
+        "description": "Save for what excites you."
+      }
+    },
+    "state": {
+      "completed": "Completed",
+      "current": "You are here",
+      "locked": "Up ahead"
+    },
+    "ring": {
+      "percent": "{{percent}}%",
+      "step": "{{index}}/{{total}}"
+    },
+    "progress": {
+      "remaining": "{{amount}} to go",
+      "remainingCaption": "Left to save",
+      "debtRemaining": "Outstanding debt: {{amount}}",
+      "debtRemainingCaption": "Outstanding debt",
+      "target": "Target: {{amount}}"
+    },
+    "form": {
+      "edit": "Edit",
+      "title": "Your details",
+      "monthlySalary": {
+        "label": "Net salary · optional",
+        "help": "Take-home after tax. Used for the savings goal. Empty = automatic when there’s a signal.",
+        "autoRecurring": "Empty → {{amount}} (fixed payroll)",
+        "autoCloses_one": "Empty → {{amount}} (last close)",
+        "autoCloses_other": "Empty → {{amount}} (median · {{count}} closes)"
+      },
+      "monthlyExpenses": {
+        "label": "Essential monthly expenses",
+        "help": "Housing, food, utilities, transport… Empty = automatic when there are closes.",
+        "autoCloses_one": "Empty → {{amount}} (last close)",
+        "autoCloses_other": "Empty → {{amount}} (median · {{count}} closes)"
+      },
+      "savings": {
+        "label": "Starting savings · optional",
+        "help": "What you already had saved before COOPER. After that, the Log counts."
+      },
+      "investsMonthly": {
+        "label": "I contribute to my future",
+        "help": "Automatic measures Investment closes. Yes = you contribute outside the app; No = you don’t.",
+        "options": {
+          "auto": "Automatic",
+          "yes": "Yes",
+          "no": "No"
+        },
+        "autoYes_one": "Last close: you contribute to Investment.",
+        "autoYes_other": "You contribute to Investment in {{count}} closes.",
+        "autoNo_one": "Last close: no Investment contribution.",
+        "autoNo_other": "Not every one of {{count}} closes contributes to Investment.",
+        "autoUnknown": "No closes to measure yet."
+      },
+      "save": "Save",
+      "cancel": "Cancel",
+      "errors": {
+        "invalidAmount": "Enter a valid amount.",
+        "expensesRequired": "We need your essential expenses: there are no closed months to measure them from yet.",
+        "saveFailed": "We couldn't save your details. Please try again.",
+        "expensesPositive": "Essential expenses must be greater than 0.",
+        "salaryPositive": "The salary must be greater than 0; leave the field empty if you'd rather not set one.",
+        "salaryPositiveAuto": "The salary must be greater than 0. Empty the field to use the measured value.",
+        "expensesPositiveAuto": "Essential expenses must be greater than 0. Empty the field to use the measured value."
+      },
+      "updatedAt": "Updated on {{date}}",
+      "includesLedger": "Includes {{amount}} of savings from the Registro since {{date}}."
+    },
+    "derived": {
+      "salaryCloses_one": "Salary {{amount}} · last close",
+      "salaryCloses_other": "Salary {{amount}} · median of {{count}} closes",
+      "salaryRecurring": "Salary {{amount}} · fixed payroll",
+      "salaryRegistered": "Salary {{amount}} · this month’s payroll (provisional)",
+      "expensesCloses_one": "Essentials {{amount}} · last close",
+      "expensesCloses_other": "Essentials {{amount}} · median of {{count}} closes",
+      "investsYes_one": "Future: you contribute to Investment (last close)",
+      "investsYes_other": "Future: you contribute to Investment ({{count}} closes)",
+      "investsNo_one": "Future: no Investment contribution (last close)",
+      "investsNo_other": "Future: not every one of {{count}} closes contributes to Investment",
+      "investsUnknown": "Future: no closes to measure yet"
+    },
+    "guide": {
+      "open": "How the Ladder works",
+      "title": "How the Ladder works",
+      "done": "Done",
+      "a11ySection": "Explain: {{section}}",
+      "intro": "The Ladder is COOPER's method: five levels in order, each telling you your next move with money. This guide explains every tool — come back anytime from the «?».",
+      "levels": {
+        "title": "The 5 levels",
+        "body": "1 · Starter cushion — a first breather so you stop living paycheck to paycheck.\n2 · Expensive debts — before anything else, pay off the ones above 8% APR: no savings earn what that debt costs.\n3 · Emergency fund — up to 6 months of your essential expenses, so a setback can't knock you down.\n4 · Future — with the base covered, contribute to investing or retirement every month.\n5 · Goals — personal goals with a name and a number; the level that never ends.\n\nThe ring shows your progress and the highlighted level is your next step. Levels are measured against your liquid savings pot: what you set aside as Savings in the Registro."
+      },
+      "data": {
+        "title": "Your data and the automatics",
+        "body": "The form is for YOUR values; leaving a field empty means \"automatic\": Cooper measures it for you and always states where it came from. The app never types into your fields — a chosen value never changes on its own.\n\n· Salary: empty uses, in this order, the median of your closes with payroll, your fixed payroll, or the payroll logged this month. Your savings goal comes from it (the 20% of the 50/30/20 rule).\n· Essential expenses: measured from your closed months; without closes you'll have to type them (the emergency fund depends on them).\n· Starting savings: what you already had before COOPER; from there your savings are counted through the Registro.\n· I contribute to my future: on \"Automatic\" it is measured from your latest closes."
+      },
+      "debts": {
+        "title": "Your debts",
+        "body": "Register each debt with its outstanding amount and mark as \"expensive\" any above 8% APR: only those block level 2.\n\n· The outstanding is typed by you and never changes on its own. If you link your payments from the Registro (expense with the Debt category), the debt shows \"Paid since your last update\" so you can refresh it with the figure in front of you.\n· A finished debt is marked settled, not deleted: your progress never moves backwards.\n· Add each expensive debt's monthly payment and we'll tell you when you'll be free of them all."
+      },
+      "goals": {
+        "title": "Your goals",
+        "body": "Goals split your savings pot into named envelopes (\"Trip\", \"Laptop\"…). Assigning money to a goal creates no new money and never touches the Registro: it's a visual partition of what you already saved.\n\n· They share the pot with your cushion and your emergency fund; assign more than there is and we warn you — nothing adjusts itself.\n· With a target date we suggest the monthly pace to get there.\n· When you reach a goal, mark it achieved: it releases its slice back to the pot. You can also see them on the Panel by swiping the savings-goal card."
+      },
+      "close": {
+        "title": "The monthly close",
+        "body": "Closing the month is the ritual that feeds the Ladder: your closed months produce the salary and essential-expenses medians, the measure of your future contributions, and the sweep of the leftover into savings.\n\nDo it from the Panel's monthly check once the month is over; you can enable a day-1 reminder right there. Until you close, some automatics use provisional signals (like the payroll logged this month) and say so."
+      }
+    },
+    "sections": {
+      "path": "The whole path",
+      "savingsGoal": "Savings goal",
+      "debts": "Your debts",
+      "personalGoals": "Your goals"
+    },
+    "savingsGoal": {
+      "caption": "{{percent}}% of salary · 50/30/20",
+      "noSalary": "Add your salary in “Edit” to see the goal.",
+      "monthly": "Per month",
+      "quarterly": "Per quarter",
+      "halfYearly": "Per half year",
+      "yearly": "Per year"
+    },
+    "debts": {
+      "pending": "Outstanding debt",
+      "freeBy": "Free of expensive debt by {{month}}",
+      "noPayment": "Add the monthly payment of each expensive debt and we will tell you when you will be free of them all.",
+      "none": "No debts on record. This level is behind you.",
+      "noneExpensive": "You have debts on record, but none of them expensive: they do not block your ladder.",
+      "unnamed": "Unnamed debt",
+      "add": "Add debt",
+      "editHint": "Tap to edit this debt.",
+      "expensiveChip": "Expensive",
+      "settledChip": "Settled",
+      "paidPercent": "{{percent}}% paid",
+      "rowPayoff": "Paid off by {{month}}",
+      "due": "Due {{month}}",
+      "stale_one": "Not updated since last month",
+      "stale_other": "Not updated for {{count}} months",
+      "paidSince": "Paid since your last update: {{amount}}",
+      "form": {
+        "addTitle": "New debt",
+        "editTitle": "Edit debt",
+        "name": {
+          "label": "Name",
+          "placeholder": "Car loan, credit card…"
+        },
+        "outstanding": {
+          "label": "Still to pay",
+          "help": "What you still owe today."
+        },
+        "original": {
+          "label": "Original total · optional",
+          "help": "If you know it, we measure how much you’ve paid off."
+        },
+        "payment": {
+          "label": "Monthly payment · optional",
+          "help": "Monthly installment. Used to project payoff (interest not included)."
+        },
+        "due": {
+          "label": "Deadline · optional",
+          "placeholder": "6/2030",
+          "help": "Month the term ends, if it has one."
+        },
+        "expensive": {
+          "label": "Expensive debt (>8% APR)",
+          "help": "Only expensive debts block level 2."
+        },
+        "settle": "Mark as settled",
+        "reopen": "Reopen",
+        "delete": "Delete",
+        "deleteTitle": "Delete this debt?",
+        "deleteBody": "Deleting is for mistakes. If you finished paying it, mark it as settled and keep your progress.",
+        "errors": {
+          "outstandingRequired": "Tell us how much you still owe.",
+          "invalidMonth": "Use the 6/2030 format."
+        }
+      }
+    },
+    "personalGoals": {
+      "empty": {
+        "title": "Save for what excites you",
+        "body": "Name a goal and split your savings into envelopes.",
+        "cta": "Create my first goal"
+      },
+      "add": "Add goal",
+      "editHint": "Tap to edit this goal.",
+      "progressOf": "{{assigned}} of {{target}}",
+      "fundedPercent": "{{percent}}% set aside",
+      "pace": "By {{month}}: set aside ~{{amount}} a month",
+      "reachedChip": "✓ Reached",
+      "markAchieved": "Mark as achieved",
+      "achievedTitle": "Achieved",
+      "achievedChip": "Achieved",
+      "unassigned": "Unassigned: {{amount}}",
+      "overAssigned": "You’ve assigned {{amount}} too much. Nothing adjusts on its own.",
+      "sharedPool": "They share the pot with your cushion and emergency fund (still incomplete).",
+      "form": {
+        "addTitle": "New goal",
+        "editTitle": "Edit goal",
+        "name": {
+          "label": "Name",
+          "placeholder": "Trip to Japan, house deposit…"
+        },
+        "target": {
+          "label": "Target amount",
+          "help": "What you want to gather. It never changes on its own."
+        },
+        "assigned": {
+          "label": "Already set aside · optional",
+          "help": "Unassigned: {{amount}}"
+        },
+        "due": {
+          "label": "Target date · optional",
+          "placeholder": "6/2027",
+          "help": "Month you’d like to reach it; suggests a pace."
+        },
+        "overAssignWarning": "More than you have unassigned. You can still save it.",
+        "achieve": "Mark as achieved",
+        "reopen": "Reopen",
+        "delete": "Delete",
+        "deleteTitle": "Delete this goal?",
+        "deleteBody": "The goal and its slice will disappear. Your savings do not change: you just stop reserving them for this.",
+        "errors": {
+          "nameRequired": "Give your goal a name.",
+          "targetRequired": "Tell us how much you want to gather.",
+          "invalidMonth": "Use the 6/2027 format."
+        }
+      }
+    },
+    "a11y": {
+      "levelProgress": "{{name}}: {{percent}} percent complete",
+      "ring": "{{total}}-step ladder: you are on step {{index}}, {{name}}",
+      "ringProgress": "{{total}}-step ladder: you are on step {{index}}, {{name}}, {{percent}}% complete"
+    }
+  },
+  "registro": {
+    "title": "Log",
+    "add": "Add movement",
+    "type": {
+      "income": "Income",
+      "expense": "Expense",
+      "saving": "Saving"
+    },
+    "status": {
+      "pending": "Pending",
+      "recurring": "Recurring"
+    },
+    "empty": {
+      "title": "No movements",
+      "body": "Add the first one.",
+      "periodTitle": "Nothing in this period",
+      "periodBody": "Change the filter or add one."
+    },
+    "form": {
+      "titleNew": "New movement",
+      "titleEdit": "Edit movement",
+      "date": {
+        "label": "Date",
+        "help": "Digits only; slashes appear on their own. E.g. {{example}}"
+      },
+      "category": {
+        "label": "Category"
+      },
+      "debt": {
+        "label": "Linked debt · optional",
+        "help": "Optional. The Ladder will show what’s paid since your last update.",
+        "empty": "No active debts in the Ladder.",
+        "a11y": "Link to the debt {{debt}}"
+      },
+      "concept": {
+        "label": "Concept",
+        "placeholder": "Weekly groceries…",
+        "help": "Short description of the movement."
+      },
+      "amount": {
+        "label": "Amount"
+      },
+      "paid": {
+        "label": "Paid",
+        "help": "Turn off if still pending; it shows in the monthly check."
+      },
+      "recurring": {
+        "label": "Repeat every month",
+        "help": "Created automatically each month as pending. If the amount changes, edit that month.",
+        "startLabel": "Started on · optional",
+        "startHelp": "If it was already running, the first-payment date fills months up to today as paid.",
+        "forever": "For life",
+        "until": "Until a date",
+        "endLabel": "End date",
+        "endHelp": "Last month included.",
+        "manageTitle": "Recurring movement",
+        "manageBody": "Repeats every month. Months already created are untouched.",
+        "stop": "Stop repeating from this month",
+        "errors": {
+          "invalidStart": "Enter a valid start date before the movement date (for example, {{example}}).",
+          "invalidEnd": "Enter a valid end date after the movement date (for example, {{example}})."
+        }
+      },
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteConfirm": "Sure? Tap again to delete",
+      "errors": {
+        "invalidDate": "Enter a valid date (for example, {{example}}).",
+        "invalidAmount": "Enter a valid amount greater than zero.",
+        "conceptRequired": "Write a concept.",
+        "categoryRequired": "Pick a category.",
+        "saveFailed": "We couldn't save the movement. Please try again."
+      }
+    },
+    "a11y": {
+      "edit": "Edit {{concept}}",
+      "overBudget": "{{category}} is over its budget this month"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totals": {
+      "income": "Income",
+      "expense": "Expenses",
+      "balance": "Balance",
+      "savings": "Savings",
+      "remaining": "Money left",
+      "spent": "Spent",
+      "accumulated": "Accumulated balance",
+      "secondaryApprox": "≈ {{amount}}"
+    },
+    "accumulated": {
+      "subtitle": "through {{month}}",
+      "galleryLine": "Acc.: {{amount}}"
+    },
+    "budgetUsed": {
+      "title": "Budget used",
+      "percent": "{{percent}} %",
+      "none": "No budgets this month"
+    },
+    "savingsGoal": {
+      "title": "Monthly savings goal",
+      "percent": "{{percent}} %",
+      "detail": "{{achieved}} of {{goal}}",
+      "caption": "Counts the savings logged this month; withdrawals subtract.",
+      "reached": "Goal reached",
+      "noSalary": "Add your net salary in the Ladder and you'll see here how far you are from your monthly savings goal.",
+      "derivedCloses": "Salary: median of your closes with payroll.",
+      "derivedRecurring": "Salary: your fixed payroll.",
+      "derivedRegistered": "Salary: the payroll you logged in {{month}}."
+    },
+    "sections": {
+      "budgetVsReal": "Budget vs. actual",
+      "incomeByCategory": "Income by category",
+      "savingsByCategory": "Savings by category",
+      "expenseShare": "Expense breakdown",
+      "monthlySummary": "Monthly summary",
+      "monthlyCheck": "Monthly check",
+      "fixedExpenses": "Fixed expenses",
+      "variableExpenses": "Variable expenses",
+      "expenseByCategory": "Expenses by category",
+      "charts": "Charts"
+    },
+    "analysis": {
+      "expand": "Show analytics",
+      "collapse": "Hide analytics"
+    },
+    "check": {
+      "pending_one": "{{count}} movement pending payment ({{amount}})",
+      "pending_other": "{{count}} movements pending payment ({{amount}})",
+      "pendingNone": "No movements pending payment",
+      "overBudget_one": "{{count}} category over budget",
+      "overBudget_other": "{{count}} categories over budget",
+      "overBudgetNone": "All categories within budget",
+      "closedOn": "Month closed on {{date}}",
+      "closedSaved": "You set aside {{amount}} as savings when closing",
+      "leftoverPrompt": "You have {{amount}} left over this month. Set it aside as savings?",
+      "amountLabel": "Amount to set aside",
+      "amountError": "Enter a valid amount",
+      "setAsideAndClose": "Set aside & close",
+      "closeWithout": "Close without saving",
+      "closeMonth": "Close the month",
+      "noLeftover": "Nothing was left over this month.",
+      "negativeHint": "If you dipped into savings to cover it, log it as a \"Savings withdrawal\" in the Registro.",
+      "closeConcept": "{{month}} close",
+      "reminderPrompt": "Want a heads-up on day 1 when the next month can be closed?",
+      "reminderCta": "Remind me on day 1",
+      "reminderDenied": "Notifications are blocked for COOPER. Enable them in the iOS Settings.",
+      "staleDebts_one": "{{count}} debt not updated this month: review it in the Ladder.",
+      "staleDebts_other": "{{count}} debts not updated this month: review them in the Ladder."
+    },
+    "budget": {
+      "planned": "Budget: {{amount}}",
+      "none": "No budget",
+      "over": "+{{amount}}",
+      "under": "{{amount}} left",
+      "exact": "Right on budget",
+      "editTitle": "Budget for {{category}}",
+      "help": "Leave it empty or at zero to remove the budget.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "errors": {
+        "invalidAmount": "Enter a valid amount.",
+        "saveFailed": "We couldn't save the budget. Please try again."
+      }
+    },
+    "goalsCard": {
+      "title": "Personal goals",
+      "percent": "{{percent}} %",
+      "detail": "Assigned {{covered}} of {{target}}",
+      "empty": "Create personal goals in the Ladder and their progress will show up here.",
+      "more_one": "+{{count}} more goal",
+      "more_other": "+{{count}} more goals",
+      "a11yGoal": "{{goal}}: {{percent}} percent"
+    },
+    "savingsPager": {
+      "pin": "Pin as main",
+      "pinned": "Main",
+      "a11yPin": "Pin this card as the main one",
+      "a11yPinned": "This card is the main one",
+      "a11yPage": "Card {{current}} of {{total}}. Swipe to switch."
+    },
+    "autoBudget": {
+      "badge": "Auto",
+      "configure": "Auto",
+      "title": "Automatic budgets",
+      "intro": "Cooper splits your salary with the 50/30/20 rule: 50 % for needs and 30 % for wants, weighted by what you spent over the last 3 months. The remaining 20 % is your savings goal. If next month's pay is different, the budgets reshape themselves; editing one by hand makes it manual for that month.",
+      "needsSection": "Needs · 50 %",
+      "wantsSection": "Wants · 30 %",
+      "salaryRegistered": "Using your {{month}} salary: {{amount}}",
+      "salaryFallback": "Using your estimated salary: {{amount}} (until you log this month's pay)",
+      "salaryNone": "Log your salary in the Registro (or set it in the Ladder) so Cooper can work out budgets.",
+      "cooperAmount": "Cooper: {{amount}}",
+      "manualOverride": "Manual this month: your value rules.",
+      "exhaustedNeeds": "Your manual budgets already use the whole 50 % for needs; Cooper has no margin left to share out there.",
+      "exhaustedWants": "Your manual budgets already use the whole 30 % for wants; Cooper has no margin left to share out there.",
+      "done": "Done",
+      "a11y": {
+        "open": "Configure automatic budgets",
+        "toggle": "Automatic budget for {{category}}"
+      }
+    },
+    "charts": {
+      "monthlyTitle": "Income vs. expenses",
+      "waterfallTitle": "Balance evolution",
+      "others": "Rest",
+      "a11y": {
+        "monthGroup": "{{month}}: income {{income}}, expenses {{expense}}",
+        "waterfallStep": "{{label}}: {{amount}}",
+        "expenseShare": "{{category}}: {{percent}} percent of expenses"
+      }
+    },
+    "empty": {
+      "title": "Nothing to show yet",
+      "body": "Once you log movements for this month, your numbers will appear here.",
+      "periodTitle": "No movements",
+      "periodBody": "There are no movements in this period."
+    },
+    "a11y": {
+      "editBudget": "Edit budget for {{category}}",
+      "monthCard": "View the summary for {{month}}"
+    },
+    "pendingClose": {
+      "title": "{{month}} is still open",
+      "body": "Review the monthly check and decide what to do with the leftover."
+    },
+    "layout": {
+      "title": "Customize Dashboard",
+      "open": "Customize the Dashboard",
+      "done": "Done",
+      "intro": "Choose what to see and in which order. Drag the rows; money left always stays on top.",
+      "remainingLocked": "Always visible",
+      "reset": "Reset order",
+      "sections": {
+        "remaining": "Money left",
+        "totals": "Income, expenses and budget",
+        "accumulated": "Running balance",
+        "monthGallery": "Monthly summary",
+        "savingsGoals": "Savings goal",
+        "budgetVsReal": "Budget vs. actual",
+        "expenseShare": "Expense split",
+        "incomeByCategory": "Income by category",
+        "savingsByCategory": "Savings by category",
+        "monthlyCheck": "Monthly check",
+        "charts": "Charts"
+      },
+      "a11y": {
+        "toggle": "Show or hide {{section}}",
+        "drag": "Drag {{section}}",
+        "dragHint": "Hold and drag to change the order"
+      }
+    }
+  },
+  "ajustes": {
+    "title": "Settings",
+    "theme": {
+      "title": "Theme",
+      "options": {
+        "dark": "Dark",
+        "light": "Light",
+        "system": "System"
+      }
+    },
+    "language": {
+      "title": "Language",
+      "options": {
+        "es": "Español",
+        "en": "English",
+        "de": "Deutsch",
+        "it": "Italiano",
+        "no": "Norsk",
+        "pt": "Português",
+        "system": "System"
+      }
+    },
+    "currency": {
+      "title": "Currency",
+      "example": "Example: {{amount}}",
+      "warning": "Changing currency does not convert saved amounts."
+    },
+    "secondary": {
+      "title": "Secondary currency",
+      "none": "None",
+      "pickerLabel": "Currency",
+      "help": "Shows the approximate equivalent (≈) of your Money left in another currency, using the ECB daily reference rate. Informational only: your movements stay in {{currency}}.",
+      "unsupported": "Your main currency ({{currency}}) has no ECB reference rate, so the equivalent cannot be shown.",
+      "openConverter": "Open converter"
+    },
+    "security": {
+      "title": "Security",
+      "biometric": {
+        "label": "Lock with {{method}}",
+        "description": "Asks for {{method}} (or the device passcode) when you open or return to the app.",
+        "unenrolled": "{{method}} isn't set up; the device passcode will be used. You can enable it in iOS Settings.",
+        "unavailable": "This device has neither Face ID nor Touch ID."
+      }
+    },
+    "data": {
+      "title": "Data",
+      "exportBackup": {
+        "title": "Export backup",
+        "description": "Saves all your data (movements, budgets, settings and ladder) to a file you can restore on another device.",
+        "last": "Last backup: {{date}}",
+        "never": "You haven't made a backup yet."
+      },
+      "exportCsv": {
+        "title": "Export movements (CSV)",
+        "description": "The log as a spreadsheet file (Excel, Numbers)."
+      },
+      "restore": {
+        "title": "Restore backup",
+        "description": "Replaces the app's data with the contents of a backup file.",
+        "previewTitle": "Backup ready to restore",
+        "movements": "Movements: {{count}}",
+        "details": "Budgets: {{budgets}} · Recurring: {{recurring}}",
+        "exportedAt": "Backup created on {{date}}",
+        "warning": "Restoring will replace ALL current data in the app. This cannot be undone.",
+        "confirm": "Restore",
+        "cancel": "Cancel",
+        "done": "Backup restored successfully."
+      },
+      "csv": {
+        "date": "Date",
+        "type": "Type",
+        "category": "Category",
+        "concept": "Concept",
+        "amount": "Amount",
+        "status": "Status",
+        "paid": "Paid",
+        "pending": "Pending"
+      },
+      "errors": {
+        "exportFailed": "We couldn't create the file. Please try again.",
+        "restoreFailed": "We couldn't complete the restore. Please try again.",
+        "unsupportedVersion": "This backup comes from a newer version of COOPER. Update the app to restore it.",
+        "invalidFile": "The file is not a valid COOPER backup."
+      }
+    },
+    "reset": {
+      "title": "Delete data",
+      "action": "Delete all data",
+      "description": "Removes your movements, budgets, recurring items, savings, debts and goals to start from scratch. Your settings (currency, language, theme) are kept.",
+      "hint": "Make a backup first if you want to keep them.",
+      "confirmTitle": "Delete all data?",
+      "warning": "This will delete ALL your movements, budgets, recurring items, savings, debts and goals. This cannot be undone.",
+      "confirm": "Delete all",
+      "cancel": "Cancel",
+      "done": "Data deleted. You're starting fresh.",
+      "error": "We couldn't delete the data. Please try again."
+    },
+    "help": {
+      "title": "Help",
+      "intro": {
+        "title": "Replay the intro",
+        "description": "Watch the four welcome screens with COOPER's method again."
+      }
+    },
+    "errors": {
+      "saveFailed": "We couldn't save the setting. Please try again."
+    },
+    "reminder": {
+      "title": "Reminders",
+      "label": "Monthly close reminder",
+      "help": "A notification on day 1 at 9:30 to close the previous month. Fully local: no servers, no accounts.",
+      "denied": "Notifications are blocked for COOPER. Enable them in the iOS Settings."
+    },
+    "appearance": {
+      "title": "Appearance"
+    },
+    "money": {
+      "title": "Money"
+    },
+    "device": {
+      "title": "Device"
+    }
+  },
+  "lock": {
+    "title": "COOPER is locked",
+    "prompt": "Unlock COOPER",
+    "unlock": "Unlock",
+    "cancel": "Cancel",
+    "failed": "We couldn't verify your identity. Please try again."
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Get started",
+    "setupLadder": "Set up my ladder first",
+    "pills": {
+      "backup": "Backup"
+    },
+    "pages": {
+      "registro": {
+        "title": "Log every movement",
+        "body": "Income, expenses and savings in seconds. Recurring ones (salary, rent…) log themselves every month."
+      },
+      "budget": {
+        "title": "Compare against your budget",
+        "body": "Set a budget per category and the Dashboard shows how much you've used and where you're overspending."
+      },
+      "ladder": {
+        "title": "Climb your savings ladder",
+        "body": "A five-level method — starter cushion, expensive debts, emergency fund, future and goals — that tells you your next step."
+      },
+      "yours": {
+        "title": "All yours, always",
+        "body": "No accounts, no cloud: your data lives on your iPhone. Lock it with Face ID and take it with you in a backup."
+      }
+    }
+  },
+  "widget": {
+    "remaining": "Money left",
+    "income": "Income",
+    "expense": "Expenses",
+    "saving": "Savings",
+    "budgetUsed": "Budget used",
+    "budgetUsedPercent": "{{percent}} %",
+    "pendingClose": "{{month}} still open",
+    "accumulated": "Accumulated",
+    "expenseShareTitle": "Expense split",
+    "check": {
+      "title": "Month check",
+      "pending_one": "{{count}} payment pending",
+      "pending_other": "{{count}} payments pending",
+      "overBudget_one": "{{count}} category over",
+      "overBudget_other": "{{count}} categories over"
+    },
+    "ladder": {
+      "title": "Ladder",
+      "caption": "Level {{index}} of {{total}}"
+    },
+    "goals": {
+      "title": "Goals",
+      "caption": "Assigned {{covered}} of {{target}}",
+      "empty": "Create your first goal"
+    }
+  },
+  "converter": {
+    "title": "Currency converter",
+    "open": "Open the currency converter",
+    "close": "Close",
+    "amount": {
+      "label": "Amount",
+      "placeholder": "0"
+    },
+    "from": "From",
+    "to": "To",
+    "swap": "Swap currencies",
+    "result": "Result",
+    "rateAsOf": "Exchange rate as of {{date}}",
+    "rateLine": "1 {{from}} = {{rate}} {{to}}",
+    "change": {
+      "up": "Up {{percent}} % since the previous day",
+      "down": "Down {{percent}} % since the previous day",
+      "flat": "Unchanged since the previous day"
+    },
+    "offlineNote": "Offline: using the last saved rate.",
+    "picker": {
+      "title": "Choose the currency"
+    },
+    "manual": {
+      "title": "No exchange rates yet",
+      "body": "You are offline and no rates have ever been downloaded. Enter by hand how many {{to}} 1 {{from}} is worth.",
+      "rateLabel": "Rate {{from}} → {{to}}",
+      "placeholder": "11.13",
+      "save": "Use this rate",
+      "usingNote": "Rate entered by hand on {{date}}.",
+      "invalid": "Enter a valid rate (e.g. 11.13)."
+    },
+    "currencies": {
+      "EUR": "Euro",
+      "NOK": "Norwegian krone",
+      "USD": "US dollar",
+      "GBP": "British pound",
+      "SEK": "Swedish krona",
+      "DKK": "Danish krone",
+      "CHF": "Swiss franc",
+      "AUD": "Australian dollar",
+      "BRL": "Brazilian real",
+      "CAD": "Canadian dollar",
+      "CNY": "Chinese yuan",
+      "CZK": "Czech koruna",
+      "HKD": "Hong Kong dollar",
+      "HUF": "Hungarian forint",
+      "IDR": "Indonesian rupiah",
+      "ILS": "Israeli new shekel",
+      "INR": "Indian rupee",
+      "ISK": "Icelandic króna",
+      "JPY": "Japanese yen",
+      "KRW": "South Korean won",
+      "MXN": "Mexican peso",
+      "MYR": "Malaysian ringgit",
+      "NZD": "New Zealand dollar",
+      "PHP": "Philippine peso",
+      "PLN": "Polish zloty",
+      "RON": "Romanian leu",
+      "SGD": "Singapore dollar",
+      "THB": "Thai baht",
+      "TRY": "Turkish lira",
+      "ZAR": "South African rand"
+    }
+  },
+  "notifications": {
+    "closeReminder": {
+      "title": "Monthly close",
+      "body": "The month is over. Review the monthly check and decide what to do with the leftover."
+    }
+  },
+  "pro": {
+    "paywall": {
+      "title": "COOPER Pro",
+      "subtitle": "Unlock all of COOPER with a single payment. No subscription, no ads.",
+      "benefits": {
+        "ladder": "The full Ladder: levels, debts, goals and guide",
+        "autoBudget": "Automatic 50/30/20 budgets",
+        "goals": "Personal savings goals",
+        "analytics": "Day and week views and running balance",
+        "converter": "Currency converter and secondary currency",
+        "widgets": "Large widget with your Ladder, goals and split"
+      },
+      "buy": "Unlock for {{price}}",
+      "buyGeneric": "Unlock COOPER Pro",
+      "oneTime": "One-time purchase, forever.",
+      "restore": "Restore purchase",
+      "close": "Close",
+      "legal": "By purchasing you accept the Terms of Use and Privacy Policy.",
+      "errorTitle": "Couldn't complete",
+      "errorBody": "We couldn't process the purchase. Please try again in a moment.",
+      "restoredTitle": "Done!",
+      "restoredBody": "COOPER Pro is now active.",
+      "restoreNoneTitle": "No purchases",
+      "restoreNoneBody": "We couldn't find a previous purchase with this Apple ID.",
+      "redeem": "Redeem code",
+      "redeemErrorTitle": "Couldn't open",
+      "redeemErrorBody": "We couldn't open code redemption. Please try again in a moment.",
+      "active": "COOPER Pro active",
+      "activeBody": "Everything is unlocked. You can close this window."
+    },
+    "lock": {
+      "badge": "Pro",
+      "title": "Pro feature",
+      "body": "Unlock this feature with COOPER Pro.",
+      "cta": "See COOPER Pro"
+    },
+    "invite": {
+      "title": "More with Pro",
+      "cta": "See COOPER Pro"
+    },
+    "surfaces": {
+      "ladder": {
+        "title": "Ladder Pro",
+        "debtsTitle": "Debts",
+        "goalsTitle": "Personal goals",
+        "editTitle": "Your numbers"
+      },
+      "analytics": {
+        "title": "Advanced analytics"
+      },
+      "goals": {
+        "title": "Savings goal"
+      },
+      "check": {
+        "title": "Monthly check"
+      }
+    },
+    "settings": {
+      "title": "COOPER Pro",
+      "active": "COOPER Pro active",
+      "activeHint": "Thanks for your purchase. Everything is unlocked.",
+      "upsell": "Go Pro",
+      "restore": "Restore purchase",
+      "restoreHint": "Already bought it? Recover it on this device.",
+      "restored": "COOPER Pro restored.",
+      "restoreNone": "We couldn't find a previous purchase.",
+      "restoreError": "Couldn't restore. Please try again.",
+      "redeem": "Redeem code",
+      "redeemHint": "Got an App Store code? Redeem it here.",
+      "redeemOpened": "Enter the code in Apple's window. COOPER Pro activates on its own once Apple confirms it.",
+      "redeemError": "Couldn't open code redemption. Please try again.",
+      "upsellHint": "Ladder, auto budgets and goals."
+    }
+  }
+}

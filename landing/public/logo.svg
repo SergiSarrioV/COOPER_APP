@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="258.61199999999997 912.3979999999999 700 700">
+  <!-- COOPER · Apertura (dark) — same geometry as the light master. The warm
+       peach→orange gradient (no black fade) glows out of the OLED-black splash /
+       landing background, and the ring keeps a crisp outline at any size. -->
+  <defs>
+    <linearGradient id="coopGradDark" x1="430" y1="1010" x2="790" y2="1520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:#ffb37a;stop-opacity:1;"/>
+      <stop offset="1" style="stop-color:#ff5c00;stop-opacity:1;"/>
+    </linearGradient>
+  </defs>
+  <g id="Logo">
+    <path style="fill:none;stroke:url(#coopGradDark);stroke-width:67.4;stroke-linecap:round;" d="M747.20,1122.50 A215.6,215.6 0 1 1 470.02,1122.50"/>
+    <path style="fill:url(#coopGradDark);fill-opacity:1;stroke:none;" d="M608.612,987.90 L625.41,1028.40 L665.91,1045.20 L625.41,1062.00 L608.612,1102.50 L591.81,1062.00 L551.31,1045.20 L591.81,1028.40 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,903 @@
+{
+  "common": {
+    "appName": "COOPER",
+    "tabs": {
+      "dashboard": "Oversikt",
+      "registro": "Logg",
+      "hierarchy": "Stigen",
+      "ajustes": "Innstillinger"
+    },
+    "period": {
+      "day": "Dag",
+      "week": "Uke",
+      "month": "Måned"
+    },
+    "datePicker": {
+      "open": "Velg dato",
+      "close": "Lukk kalenderen",
+      "title": "Velg dato",
+      "done": "Ferdig"
+    },
+    "a11y": {
+      "monthSelector": "Månedsvelger",
+      "selectMonth": "Vis {{month}}",
+      "periodSelector": "Periodevelger"
+    }
+  },
+  "finance": {
+    "categories": {
+      "salario": "Lønn",
+      "negocio": "Næring",
+      "inversiones": "Investeringer",
+      "otrosIngresos": "Andre inntekter",
+      "vivienda": "Bolig",
+      "alimentacion": "Dagligvarer",
+      "transporte": "Transport",
+      "servicios": "Regninger",
+      "ocio": "Fritid",
+      "salud": "Helse",
+      "educacion": "Utdanning",
+      "deuda": "Gjeld",
+      "otrosGastos": "Andre utgifter",
+      "ahorro": "Sparing",
+      "inversionAhorro": "Investering",
+      "retiroAhorro": "Uttak fra sparing"
+    },
+    "currencies": {
+      "NOK": "Norsk krone",
+      "EUR": "Euro",
+      "USD": "Amerikansk dollar",
+      "GBP": "Britisk pund",
+      "MXN": "Meksikansk peso",
+      "BRL": "Brasiliansk real",
+      "PEN": "Peruansk sol",
+      "ARS": "Argentinsk peso",
+      "COP": "Colombiansk peso",
+      "CLP": "Chilensk peso"
+    }
+  },
+  "hierarchy": {
+    "title": "Stigen",
+    "currentLevel": "Nivå {{index}} av 5",
+    "empty": {
+      "title": "Start her",
+      "body": "Lønn og utgifter for å se nivået.",
+      "cta": "Legg til"
+    },
+    "levels": {
+      "starterCushion": {
+        "name": "Startbuffer",
+        "description": "Sett av {{amount}} til uforutsett."
+      },
+      "expensiveDebts": {
+        "name": "Dyr gjeld",
+        "description": "Betal ned gjeld over 8 % effektiv rente."
+      },
+      "emergencyFund": {
+        "name": "Bufferkonto",
+        "description": "6 måneder nødvendige utgifter."
+      },
+      "future": {
+        "name": "Fremtid",
+        "description": "Sett av til pensjon eller investering hver måned."
+      },
+      "goals": {
+        "name": "Mål",
+        "description": "Spar til det som motiverer deg."
+      }
+    },
+    "state": {
+      "completed": "Fullført",
+      "current": "Du er her",
+      "locked": "Lenger fram"
+    },
+    "ring": {
+      "percent": "{{percent}} %",
+      "step": "{{index}}/{{total}}"
+    },
+    "progress": {
+      "remaining": "{{amount}} igjen",
+      "remainingCaption": "Igjen å spare",
+      "debtRemaining": "Gjenstående gjeld: {{amount}}",
+      "debtRemainingCaption": "Gjenstående gjeld",
+      "target": "Mål: {{amount}}"
+    },
+    "form": {
+      "edit": "Rediger",
+      "title": "Opplysningene dine",
+      "monthlySalary": {
+        "label": "Nettolønn · valgfritt",
+        "help": "Utbetalt etter skatt. Brukes til sparemålet. Tomt = automatisk hvis signal finnes.",
+        "autoRecurring": "Tomt → {{amount}} (fast lønn)",
+        "autoCloses_one": "Tomt → {{amount}} (siste avslutning)",
+        "autoCloses_other": "Tomt → {{amount}} (median · {{count}} avslutninger)"
+      },
+      "monthlyExpenses": {
+        "label": "Nødvendige utgifter per måned",
+        "help": "Bolig, mat, strøm, transport … Tomt = automatisk ved avslutninger.",
+        "autoCloses_one": "Tomt → {{amount}} (siste avslutning)",
+        "autoCloses_other": "Tomt → {{amount}} (median · {{count}} avslutninger)"
+      },
+      "savings": {
+        "label": "Sparing fra før · valgfritt",
+        "help": "Det du allerede hadde spart før COOPER. Deretter teller Loggen."
+      },
+      "investsMonthly": {
+        "label": "Jeg sparer til fremtiden",
+        "help": "Automatisk måler avslutninger med Investering. Ja = sparer utenfor appen; Nei = gjør det ikke.",
+        "options": {
+          "auto": "Automatisk",
+          "yes": "Ja",
+          "no": "Nei"
+        },
+        "autoYes_one": "Siste avslutning: du bidrar til Investering.",
+        "autoYes_other": "Du bidrar til Investering i {{count}} avslutninger.",
+        "autoNo_one": "Siste avslutning: ingen bidrag til Investering.",
+        "autoNo_other": "Ikke alle {{count}} avslutninger bidrar til Investering.",
+        "autoUnknown": "Ingen avslutninger å måle ennå."
+      },
+      "save": "Lagre",
+      "cancel": "Avbryt",
+      "errors": {
+        "invalidAmount": "Skriv inn et gyldig beløp.",
+        "expensesRequired": "Vi trenger de nødvendige utgiftene dine: det finnes ingen avsluttede måneder å regne dem ut fra ennå.",
+        "saveFailed": "Vi klarte ikke å lagre opplysningene dine. Prøv igjen.",
+        "expensesPositive": "Nødvendige utgifter må være større enn 0.",
+        "salaryPositive": "Lønnen må være større enn 0; la feltet stå tomt hvis du heller vil la være å oppgi den.",
+        "salaryPositiveAuto": "Lønnen må være større enn 0. Tøm feltet for å bruke den beregnede verdien.",
+        "expensesPositiveAuto": "Nødvendige utgifter må være større enn 0. Tøm feltet for å bruke den beregnede verdien."
+      },
+      "updatedAt": "Oppdatert {{date}}",
+      "includesLedger": "Inkluderer {{amount}} i sparing fra Loggen siden {{date}}."
+    },
+    "derived": {
+      "salaryCloses_one": "Lønn {{amount}} · siste avslutning",
+      "salaryCloses_other": "Lønn {{amount}} · median av {{count}} avslutninger",
+      "salaryRecurring": "Lønn {{amount}} · fast lønn",
+      "salaryRegistered": "Lønn {{amount}} · denne månedens lønn (foreløpig)",
+      "expensesCloses_one": "Nødvendig {{amount}} · siste avslutning",
+      "expensesCloses_other": "Nødvendig {{amount}} · median av {{count}} avslutninger",
+      "investsYes_one": "Fremtid: bidrar til Investering (siste avslutning)",
+      "investsYes_other": "Fremtid: bidrar til Investering ({{count}} avslutninger)",
+      "investsNo_one": "Fremtid: ingen bidrag til Investering (siste avslutning)",
+      "investsNo_other": "Fremtid: ikke alle {{count}} avslutninger bidrar til Investering",
+      "investsUnknown": "Fremtid: ingen avslutninger å måle ennå"
+    },
+    "guide": {
+      "open": "Slik fungerer Stigen",
+      "title": "Slik fungerer Stigen",
+      "done": "Ferdig",
+      "a11ySection": "Forklar: {{section}}",
+      "intro": "Stigen er metoden i COOPER: fem nivåer i rekkefølge, og hvert av dem forteller deg neste steg med pengene. Denne guiden forklarer hvert verktøy — kom tilbake når du vil via «?».",
+      "levels": {
+        "title": "De 5 nivåene",
+        "body": "1 · Startbuffer — et første pusterom så du slutter å leve fra lønning til lønning.\n2 · Dyr gjeld — nedbetal først den som er over 8 % effektiv rente: ingen sparing gir like mye som den gjelden koster.\n3 · Bufferkonto — opptil 6 måneder av de nødvendige utgiftene dine, så en smell ikke velter deg.\n4 · Fremtid — med grunnmuren dekket, bidra til investering eller pensjon hver måned.\n5 · Mål — personlige mål med navn og tall; nivået som aldri tar slutt.\n\nRingen viser fremgangen din, og det uthevede nivået er neste steg. Nivåene måles mot den likvide sparepotten din: det du legger til side som Sparing i Loggen."
+      },
+      "data": {
+        "title": "Dataene dine og de automatiske",
+        "body": "Skjemaet er for DINE verdier; å la et felt stå tomt betyr «automatisk»: Cooper måler det for deg og oppgir alltid hvor det kom fra. Appen skriver aldri i feltene dine — en valgt verdi endrer seg ikke av seg selv.\n\n· Lønn: tomt bruker, i denne rekkefølgen, medianen av avslutningene dine med lønn, den faste lønnen din, eller lønnen du førte opp denne måneden. Sparemålet ditt kommer fra den (de 20 % i 50/30/20-regelen).\n· Nødvendige utgifter: måles ut fra de avsluttede månedene dine; uten avslutninger må du skrive dem inn (bufferkontoen avhenger av dem).\n· Sparing fra før: det du allerede hadde før COOPER; derfra telles sparingen din i Loggen.\n· Jeg sparer til fremtiden min: på «Automatisk» måles det ut fra de siste avslutningene dine."
+      },
+      "debts": {
+        "title": "Gjelden din",
+        "body": "Før opp hver gjeld med gjenstående beløp, og merk den som «dyr» hvis den er over 8 % effektiv rente: bare de blokkerer nivå 2.\n\n· Gjenstående beløp skriver du inn selv, og det endrer seg aldri av seg selv. Hvis du kobler betalingene dine fra Loggen (utgift med kategorien Gjeld), viser gjelden «Betalt siden forrige oppdatering» så du kan oppdatere den med tallet foran deg.\n· En nedbetalt gjeld merkes som gjort opp, ikke slettet: fremgangen din går aldri bakover.\n· Legger du inn den månedlige betalingen for hver dyr gjeld, sier vi når du er kvitt dem alle."
+      },
+      "goals": {
+        "title": "Målene dine",
+        "body": "Målene deler sparepotten din inn i konvolutter med navn («Reise», «Laptop» …). Å tildele penger til et mål skaper ingen nye penger og rører aldri Loggen: det er en visuell oppdeling av det du allerede har spart.\n\n· De deler potten med startbufferen og bufferkontoen din; tildeler du mer enn det som finnes, sier vi ifra — ingenting justeres av seg selv.\n· Med en måldato foreslår vi det månedlige tempoet for å nå den.\n· Når du når et mål, merk det som oppnådd: da frigjøres andelen tilbake til potten. Du ser dem også i Oversikten ved å sveipe sparemål-kortet."
+      },
+      "close": {
+        "title": "Månedsavslutningen",
+        "body": "Å avslutte måneden er ritualet som mater Stigen: fra de avsluttede månedene dine kommer medianene for lønn og nødvendige utgifter, målingen av bidragene dine til fremtiden, og overføringen av overskuddet til sparing.\n\nGjør det fra Månedssjekken i Oversikten når måneden er over; der kan du slå på en påminnelse for den 1. Frem til du avslutter, bruker noen automatiske verdier midlertidige signaler (som lønnen du førte opp denne måneden) og sier ifra om det."
+      }
+    },
+    "sections": {
+      "path": "Hele veien",
+      "savingsGoal": "Sparemål",
+      "debts": "Gjelden din",
+      "personalGoals": "Målene dine"
+    },
+    "savingsGoal": {
+      "caption": "{{percent}} % av lønn · 50/30/20",
+      "noSalary": "Legg inn lønn under «Rediger» for å se målet.",
+      "monthly": "Per måned",
+      "quarterly": "Per kvartal",
+      "halfYearly": "Per halvår",
+      "yearly": "Per år"
+    },
+    "debts": {
+      "pending": "Gjenstående gjeld",
+      "freeBy": "Fri for dyr gjeld innen {{month}}",
+      "noPayment": "Legg inn den månedlige betalingen for hver dyr gjeld, så sier vi når du er kvitt dem alle.",
+      "none": "Ingen registrert gjeld. Dette nivået er bak deg.",
+      "noneExpensive": "Du har registrert gjeld, men ingen dyr: den blokkerer ikke stigen din.",
+      "unnamed": "Gjeld uten navn",
+      "add": "Legg til gjeld",
+      "editHint": "Trykk for å redigere denne gjelden.",
+      "expensiveChip": "Dyr",
+      "settledChip": "Gjort opp",
+      "paidPercent": "Betalt {{percent}} %",
+      "rowPayoff": "Nedbetalt innen {{month}}",
+      "due": "Forfaller {{month}}",
+      "stale_one": "Ikke oppdatert siden forrige måned",
+      "stale_other": "Ikke oppdatert på {{count}} måneder",
+      "paidSince": "Betalt siden forrige oppdatering: {{amount}}",
+      "form": {
+        "addTitle": "Ny gjeld",
+        "editTitle": "Rediger gjeld",
+        "name": {
+          "label": "Navn",
+          "placeholder": "Billån, kredittkort …"
+        },
+        "outstanding": {
+          "label": "Gjenstår å betale",
+          "help": "Det du skylder i dag."
+        },
+        "original": {
+          "label": "Opprinnelig total · valgfritt",
+          "help": "Hvis du kjenner den, måler vi hvor mye du har betalt."
+        },
+        "payment": {
+          "label": "Månedlig betaling · valgfritt",
+          "help": "Månedlig avdrag. Brukes til å anslå nedbetaling (uten renter)."
+        },
+        "due": {
+          "label": "Frist · valgfritt",
+          "placeholder": "6/2030",
+          "help": "Måneden fristen ender, hvis den har en."
+        },
+        "expensive": {
+          "label": "Dyr gjeld (>8 % effektiv rente)",
+          "help": "Bare dyr gjeld blokkerer nivå 2."
+        },
+        "settle": "Merk som gjort opp",
+        "reopen": "Åpne igjen",
+        "delete": "Slett",
+        "deleteTitle": "Slette denne gjelden?",
+        "deleteBody": "Sletting er for feil. Hvis du er ferdig med å betale den, merk den som gjort opp, så beholder du fremgangen din.",
+        "errors": {
+          "outstandingRequired": "Oppgi hvor mye du har igjen å betale.",
+          "invalidMonth": "Bruk formatet 6/2030."
+        }
+      }
+    },
+    "personalGoals": {
+      "empty": {
+        "title": "Spar til det som engasjerer deg",
+        "body": "Gi et mål navn og fordel sparingen i konvolutter.",
+        "cta": "Opprett mitt første mål"
+      },
+      "add": "Legg til mål",
+      "editHint": "Trykk for å redigere dette målet.",
+      "progressOf": "{{assigned}} av {{target}}",
+      "fundedPercent": "{{percent}} % avsatt",
+      "pace": "Innen {{month}}: sett av ~{{amount}} i måneden",
+      "reachedChip": "✓ Oppnådd",
+      "markAchieved": "Merk som oppnådd",
+      "achievedTitle": "Oppnådd",
+      "achievedChip": "Oppnådd",
+      "unassigned": "Ikke tildelt: {{amount}}",
+      "overAssigned": "Du har tildelt {{amount}} for mye. Ingenting justeres av seg selv.",
+      "sharedPool": "Deler potten med buffer og nødreserve (ennå ufullstendig).",
+      "form": {
+        "addTitle": "Nytt mål",
+        "editTitle": "Rediger mål",
+        "name": {
+          "label": "Navn",
+          "placeholder": "Reise til Japan, egenkapital til bolig …"
+        },
+        "target": {
+          "label": "Målbeløp",
+          "help": "Det du vil samle. Endres ikke av seg selv."
+        },
+        "assigned": {
+          "label": "Allerede satt av · valgfritt",
+          "help": "Ikke tildelt: {{amount}}"
+        },
+        "due": {
+          "label": "Måldato · valgfritt",
+          "placeholder": "6/2027",
+          "help": "Måned du vil nå det; foreslår et tempo."
+        },
+        "overAssignWarning": "Mer enn det utildelte. Du kan lagre likevel.",
+        "achieve": "Merk som oppnådd",
+        "reopen": "Åpne igjen",
+        "delete": "Slett",
+        "deleteTitle": "Slette dette målet?",
+        "deleteBody": "Målet og fordelingen forsvinner. Sparingen din endrer seg ikke: du slutter bare å reservere den til dette.",
+        "errors": {
+          "nameRequired": "Gi målet ditt et navn.",
+          "targetRequired": "Oppgi hvor mye du vil samle opp.",
+          "invalidMonth": "Bruk formatet 6/2027."
+        }
+      }
+    },
+    "a11y": {
+      "levelProgress": "{{name}}: {{percent}} prosent fullført",
+      "ring": "Stige med {{total}} steg: du er på steg {{index}}, {{name}}",
+      "ringProgress": "Stige med {{total}} steg: du er på steg {{index}}, {{name}}, {{percent}} % fullført"
+    }
+  },
+  "registro": {
+    "title": "Logg",
+    "add": "Legg til bevegelse",
+    "type": {
+      "income": "Inntekt",
+      "expense": "Utgift",
+      "saving": "Sparing"
+    },
+    "status": {
+      "pending": "Ubetalt",
+      "recurring": "Fast"
+    },
+    "empty": {
+      "title": "Ingen bevegelser",
+      "body": "Legg til den første.",
+      "periodTitle": "Ingenting i perioden",
+      "periodBody": "Bytt filter eller legg til én."
+    },
+    "form": {
+      "titleNew": "Ny bevegelse",
+      "titleEdit": "Rediger bevegelse",
+      "date": {
+        "label": "Dato",
+        "help": "Bare tall; skråstrekene kommer av seg selv. F.eks. {{example}}"
+      },
+      "category": {
+        "label": "Kategori"
+      },
+      "debt": {
+        "label": "Koblet gjeld · valgfritt",
+        "help": "Valgfritt. Stigen viser betalt siden siste oppdatering.",
+        "empty": "Ingen aktiv gjeld i Stigen.",
+        "a11y": "Koble til gjelden {{debt}}"
+      },
+      "concept": {
+        "label": "Beskrivelse",
+        "help": "Kort beskrivelse av bevegelsen.",
+        "placeholder": "Ukeshandle…"
+      },
+      "amount": {
+        "label": "Beløp"
+      },
+      "paid": {
+        "label": "Betalt",
+        "help": "Slå av hvis den fortsatt er ventende; vises i månedssjekken."
+      },
+      "recurring": {
+        "label": "Gjenta hver måned",
+        "help": "Opprettes automatisk hver måned som ventende. Hvis beløpet endres, rediger den måneden.",
+        "startLabel": "Startet · valgfritt",
+        "startHelp": "Hvis den allerede gikk, fyller første betalingsdato månedene frem til i dag som betalt.",
+        "forever": "For alltid",
+        "until": "Til en dato",
+        "endLabel": "Sluttdato",
+        "endHelp": "Siste måned inkludert.",
+        "manageTitle": "Fast bevegelse",
+        "manageBody": "Gjentas hver måned. Allerede opprettede måneder røres ikke.",
+        "stop": "Slutt å gjenta fra denne måneden",
+        "errors": {
+          "invalidStart": "Oppgi en gyldig startdato før datoen for bevegelsen (for eksempel {{example}}).",
+          "invalidEnd": "Oppgi en gyldig sluttdato etter datoen for bevegelsen (for eksempel {{example}})."
+        }
+      },
+      "save": "Lagre",
+      "cancel": "Avbryt",
+      "delete": "Slett",
+      "deleteConfirm": "Sikker? Trykk igjen for å slette",
+      "errors": {
+        "invalidDate": "Oppgi en gyldig dato (for eksempel {{example}}).",
+        "invalidAmount": "Oppgi et gyldig beløp større enn null.",
+        "conceptRequired": "Skriv en beskrivelse.",
+        "categoryRequired": "Velg en kategori.",
+        "saveFailed": "Vi klarte ikke å lagre bevegelsen. Prøv igjen."
+      }
+    },
+    "a11y": {
+      "edit": "Rediger {{concept}}",
+      "overBudget": "{{category}} er over budsjettet denne måneden"
+    }
+  },
+  "dashboard": {
+    "title": "Oversikt",
+    "totals": {
+      "income": "Inntekter",
+      "expense": "Utgifter",
+      "balance": "Balanse",
+      "savings": "Sparing",
+      "remaining": "Penger igjen",
+      "spent": "Brukt",
+      "accumulated": "Akkumulert saldo",
+      "secondaryApprox": "≈ {{amount}}"
+    },
+    "accumulated": {
+      "subtitle": "til og med {{month}}",
+      "galleryLine": "Akk.: {{amount}}"
+    },
+    "budgetUsed": {
+      "title": "Budsjett brukt",
+      "percent": "{{percent}} %",
+      "none": "Ingen budsjetter denne måneden"
+    },
+    "savingsGoal": {
+      "title": "Månedlig sparemål",
+      "percent": "{{percent}} %",
+      "detail": "{{achieved}} av {{goal}}",
+      "caption": "Teller sparingen som er ført opp denne måneden; uttak trekker fra.",
+      "reached": "Målet er nådd",
+      "noSalary": "Legg inn nettolønnen din i Stigen, så ser du her hvor langt unna du er det månedlige sparemålet ditt.",
+      "derivedCloses": "Lønn: medianen av avslutningene dine med lønn.",
+      "derivedRecurring": "Lønn: den faste lønnen din.",
+      "derivedRegistered": "Lønn: lønnen du førte opp i {{month}}."
+    },
+    "sections": {
+      "budgetVsReal": "Budsjett vs. faktisk",
+      "incomeByCategory": "Inntekter per kategori",
+      "savingsByCategory": "Sparing per kategori",
+      "expenseShare": "Fordeling av utgifter",
+      "monthlySummary": "Månedssammendrag",
+      "monthlyCheck": "Månedssjekk",
+      "fixedExpenses": "Faste utgifter",
+      "variableExpenses": "Variable utgifter",
+      "expenseByCategory": "Utgifter per kategori",
+      "charts": "Diagrammer"
+    },
+    "check": {
+      "pending_one": "{{count}} bevegelse venter på betaling ({{amount}})",
+      "pending_other": "{{count}} bevegelser venter på betaling ({{amount}})",
+      "pendingNone": "Ingen bevegelser venter på betaling",
+      "overBudget_one": "{{count}} kategori over budsjett",
+      "overBudget_other": "{{count}} kategorier over budsjett",
+      "overBudgetNone": "Alle kategorier innenfor budsjett",
+      "closedOn": "Måneden ble avsluttet {{date}}",
+      "closedSaved": "Du satte av {{amount}} som sparing ved avslutning",
+      "leftoverPrompt": "Du har {{amount}} til overs denne måneden. Vil du sette det av som sparing?",
+      "amountLabel": "Beløp å sette av",
+      "amountError": "Oppgi et gyldig beløp",
+      "setAsideAndClose": "Sett av og avslutt",
+      "closeWithout": "Avslutt uten å spare",
+      "closeMonth": "Avslutt måneden",
+      "noLeftover": "Denne måneden ble det ingenting til overs.",
+      "negativeHint": "Hvis du tok av sparingen for å dekke det, før det opp som «Uttak fra sparing» i Loggen.",
+      "closeConcept": "Avslutning av {{month}}",
+      "reminderPrompt": "Skal jeg minne deg den 1. når neste måned kan avsluttes?",
+      "reminderCta": "Minn meg den 1.",
+      "reminderDenied": "Varsler er blokkert for COOPER. Slå dem på i iOS-innstillingene.",
+      "staleDebts_one": "{{count}} gjeldspost er ikke oppdatert denne måneden: sjekk den i Stigen.",
+      "staleDebts_other": "{{count}} gjeldsposter er ikke oppdatert denne måneden: sjekk dem i Stigen."
+    },
+    "budget": {
+      "planned": "Budsjett: {{amount}}",
+      "none": "Ingen budsjett",
+      "over": "+{{amount}}",
+      "under": "{{amount}} igjen",
+      "exact": "Akkurat på budsjett",
+      "editTitle": "Budsjett for {{category}}",
+      "help": "La det stå tomt eller på null for å fjerne budsjettet.",
+      "save": "Lagre",
+      "cancel": "Avbryt",
+      "errors": {
+        "invalidAmount": "Oppgi et gyldig beløp.",
+        "saveFailed": "Vi klarte ikke å lagre budsjettet. Prøv igjen."
+      }
+    },
+    "goalsCard": {
+      "title": "Personlige mål",
+      "percent": "{{percent}} %",
+      "detail": "Tildelt {{covered}} av {{target}}",
+      "empty": "Lag personlige mål i Stigen, så ser du fremgangen deres her.",
+      "more_one": "+{{count}} mål til",
+      "more_other": "+{{count}} mål til",
+      "a11yGoal": "{{goal}}: {{percent}} prosent"
+    },
+    "savingsPager": {
+      "pin": "Fest som hovedkort",
+      "pinned": "Hovedkort",
+      "a11yPin": "Fest dette kortet som hovedkort",
+      "a11yPinned": "Dette kortet er hovedkortet",
+      "a11yPage": "Kort {{current}} av {{total}}. Sveip for å bytte."
+    },
+    "autoBudget": {
+      "badge": "Auto",
+      "configure": "Auto",
+      "title": "Automatiske budsjetter",
+      "intro": "Cooper deler lønnen din med 50/30/20-regelen: 50 % til nødvendigheter og 30 % til ønsker, vektet etter hva du brukte de siste 3 månedene. De resterende 20 % er sparemålet ditt. Får du en annen lønn neste måned, formes budsjettene på nytt av seg selv; redigerer du ett for hånd, blir det manuelt den måneden.",
+      "needsSection": "Nødvendigheter · 50 %",
+      "wantsSection": "Ønsker · 30 %",
+      "salaryRegistered": "Med lønnen din for {{month}}: {{amount}}",
+      "salaryFallback": "Med den anslåtte lønnen din: {{amount}} (frem til du fører opp månedens lønn)",
+      "salaryNone": "Før opp lønnen din i Loggen (eller lønnen din i Stigen) så Cooper kan regne ut budsjetter.",
+      "cooperAmount": "Cooper: {{amount}}",
+      "manualOverride": "Manuelt denne måneden: din verdi gjelder.",
+      "exhaustedNeeds": "De manuelle budsjettene dine bruker allerede hele 50 % til nødvendigheter; Cooper har ingen margin igjen å fordele der.",
+      "exhaustedWants": "De manuelle budsjettene dine bruker allerede hele 30 % til ønsker; Cooper har ingen margin igjen å fordele der.",
+      "done": "Ferdig",
+      "a11y": {
+        "open": "Konfigurer automatiske budsjetter",
+        "toggle": "Automatisk budsjett for {{category}}"
+      }
+    },
+    "charts": {
+      "monthlyTitle": "Inntekter vs. utgifter",
+      "waterfallTitle": "Utvikling i saldo",
+      "others": "Resten",
+      "a11y": {
+        "monthGroup": "{{month}}: inntekter {{income}}, utgifter {{expense}}",
+        "waterfallStep": "{{label}}: {{amount}}",
+        "expenseShare": "{{category}}: {{percent}} prosent av utgiftene"
+      }
+    },
+    "empty": {
+      "title": "Ingenting å vise ennå",
+      "body": "Når du fører opp bevegelser for denne måneden, ser du tallene dine her.",
+      "periodTitle": "Ingen bevegelser",
+      "periodBody": "Det er ingen bevegelser i denne perioden."
+    },
+    "a11y": {
+      "editBudget": "Rediger budsjett for {{category}}",
+      "monthCard": "Se sammendraget for {{month}}"
+    },
+    "pendingClose": {
+      "title": "{{month}} er fortsatt ikke avsluttet",
+      "body": "Sjekk Månedssjekken og bestem hva du vil gjøre med det som ble til overs."
+    },
+    "analysis": {
+      "expand": "Vis analyse",
+      "collapse": "Skjul analyse"
+    },
+    "layout": {
+      "title": "Tilpass oversikten",
+      "open": "Tilpass oversikten",
+      "done": "Ferdig",
+      "intro": "Velg hva du ser og i hvilken rekkefølge. Dra radene; pengene som er igjen blir alltid øverst.",
+      "remainingLocked": "Alltid synlig",
+      "reset": "Tilbakestill rekkefølge",
+      "sections": {
+        "remaining": "Penger igjen",
+        "totals": "Inntekter, utgifter og budsjett",
+        "accumulated": "Akkumulert saldo",
+        "monthGallery": "Månedssammendrag",
+        "savingsGoals": "Spare mål",
+        "budgetVsReal": "Budsjett vs. faktisk",
+        "expenseShare": "Fordeling av utgifter",
+        "incomeByCategory": "Inntekter per kategori",
+        "savingsByCategory": "Sparing per kategori",
+        "monthlyCheck": "Månedssjekk",
+        "charts": "Diagrammer"
+      },
+      "a11y": {
+        "toggle": "Vis eller skjul {{section}}",
+        "drag": "Dra {{section}}",
+        "dragHint": "Hold inne og dra for å endre rekkefølgen"
+      }
+    }
+  },
+  "ajustes": {
+    "title": "Innstillinger",
+    "theme": {
+      "title": "Tema",
+      "options": {
+        "dark": "Mørkt",
+        "light": "Lyst",
+        "system": "System"
+      }
+    },
+    "language": {
+      "title": "Språk",
+      "options": {
+        "es": "Español",
+        "en": "English",
+        "de": "Deutsch",
+        "it": "Italiano",
+        "no": "Norsk",
+        "pt": "Português",
+        "system": "System"
+      }
+    },
+    "currency": {
+      "title": "Valuta",
+      "example": "Eksempel: {{amount}}",
+      "warning": "Å bytte valuta konverterer ikke lagrede beløp."
+    },
+    "secondary": {
+      "title": "Sekundær valuta",
+      "none": "Ingen",
+      "pickerLabel": "Valuta",
+      "help": "Viser under Penger igjen det omtrentlige tilsvaret (≈) i en annen valuta, med den daglige referansekursen fra Den europeiske sentralbanken. Kun til informasjon: bevegelsene dine forblir i {{currency}}.",
+      "unsupported": "Hovedvalutaen din ({{currency}}) har ingen referansekurs fra Den europeiske sentralbanken, så tilsvaret kan ikke vises.",
+      "openConverter": "Åpne valutakalkulator"
+    },
+    "security": {
+      "title": "Sikkerhet",
+      "biometric": {
+        "label": "Lås med {{method}}",
+        "description": "Ber om {{method}} (eller enhetens kode) når du åpner appen eller kommer tilbake til den.",
+        "unenrolled": "Du har ikke satt opp {{method}}; enhetens kode brukes i stedet. Du kan slå det på i iOS-innstillingene.",
+        "unavailable": "Denne enheten har verken Face ID eller Touch ID."
+      }
+    },
+    "data": {
+      "title": "Data",
+      "exportBackup": {
+        "title": "Eksporter sikkerhetskopi",
+        "description": "Lagrer alle dataene dine (bevegelser, budsjetter, innstillinger og stige) i en fil du kan gjenopprette på en annen enhet.",
+        "last": "Siste kopi: {{date}}",
+        "never": "Du har ikke tatt noen kopi ennå."
+      },
+      "exportCsv": {
+        "title": "Eksporter bevegelser (CSV)",
+        "description": "Loggen som en regnearkfil (Excel, Numbers)."
+      },
+      "restore": {
+        "title": "Gjenopprett sikkerhetskopi",
+        "description": "Erstatter dataene i appen med innholdet fra en kopifil.",
+        "previewTitle": "Kopi klar til gjenoppretting",
+        "movements": "Bevegelser: {{count}}",
+        "details": "Budsjetter: {{budgets}} · Faste: {{recurring}}",
+        "exportedAt": "Kopi opprettet {{date}}",
+        "warning": "Gjenoppretting erstatter ALLE gjeldende data i appen. Dette kan ikke angres.",
+        "confirm": "Gjenopprett",
+        "cancel": "Avbryt",
+        "done": "Kopien ble gjenopprettet."
+      },
+      "csv": {
+        "date": "Dato",
+        "type": "Type",
+        "category": "Kategori",
+        "concept": "Beskrivelse",
+        "amount": "Beløp",
+        "status": "Status",
+        "paid": "Betalt",
+        "pending": "Ubetalt"
+      },
+      "errors": {
+        "exportFailed": "Vi klarte ikke å lage filen. Prøv igjen.",
+        "restoreFailed": "Vi klarte ikke å fullføre gjenopprettingen. Prøv igjen.",
+        "unsupportedVersion": "Denne kopien er fra en nyere versjon av COOPER. Oppdater appen for å gjenopprette den.",
+        "invalidFile": "Filen er ikke en gyldig COOPER-sikkerhetskopi."
+      }
+    },
+    "reset": {
+      "title": "Slett data",
+      "action": "Slett alle data",
+      "description": "Fjerner bevegelsene, budsjettene, de faste, sparingen, gjelden og målene dine for å begynne på nytt. Innstillingene dine (valuta, språk, tema) beholdes.",
+      "hint": "Ta en sikkerhetskopi først hvis du vil beholde dem.",
+      "confirmTitle": "Slette alle data?",
+      "warning": "ALLE bevegelser, budsjetter, faste, sparing, gjeld og mål slettes. Dette kan ikke angres.",
+      "confirm": "Slett alt",
+      "cancel": "Avbryt",
+      "done": "Dataene er slettet. Du starter på nytt.",
+      "error": "Vi klarte ikke å slette dataene. Prøv igjen."
+    },
+    "help": {
+      "title": "Hjelp",
+      "intro": {
+        "title": "Se introduksjonen igjen",
+        "description": "Se de fire velkomstskjermene med COOPER-metoden på nytt."
+      }
+    },
+    "errors": {
+      "saveFailed": "Vi klarte ikke å lagre innstillingen. Prøv igjen."
+    },
+    "reminder": {
+      "title": "Påminnelser",
+      "label": "Påminnelse om månedsavslutning",
+      "help": "Et varsel den 1. kl. 9:30 om å avslutte forrige måned. Alt lokalt: ingen servere, ingen kontoer.",
+      "denied": "Varsler er blokkert for COOPER. Slå dem på i iOS-innstillingene."
+    },
+    "appearance": {
+      "title": "Utseende"
+    },
+    "money": {
+      "title": "Penger"
+    },
+    "device": {
+      "title": "Enhet"
+    }
+  },
+  "lock": {
+    "title": "COOPER er låst",
+    "prompt": "Lås opp COOPER",
+    "unlock": "Lås opp",
+    "cancel": "Avbryt",
+    "failed": "Vi klarte ikke å bekrefte identiteten din. Prøv igjen."
+  },
+  "onboarding": {
+    "skip": "Hopp over",
+    "next": "Neste",
+    "start": "Kom i gang",
+    "setupLadder": "Sett opp stigen min først",
+    "pills": {
+      "backup": "Sikkerhetskopi"
+    },
+    "pages": {
+      "registro": {
+        "title": "Før opp hver bevegelse",
+        "body": "Inntekter, utgifter og sparing på sekunder. De faste (lønn, husleie …) fører seg opp selv hver måned."
+      },
+      "budget": {
+        "title": "Sammenlign med budsjettet ditt",
+        "body": "Sett et budsjett per kategori, så viser Oversikten hvor mye du har brukt og hvor du overskrider."
+      },
+      "ladder": {
+        "title": "Klatre opp sparestigen din",
+        "body": "En metode med fem nivåer — startbuffer, dyr gjeld, bufferkonto, fremtid og mål — som forteller deg neste steg."
+      },
+      "yours": {
+        "title": "Alt ditt, alltid",
+        "body": "Ingen kontoer, ingen sky: dataene dine bor på iPhonen din. Lås dem med Face ID og ta dem med deg i en sikkerhetskopi."
+      }
+    }
+  },
+  "widget": {
+    "remaining": "Penger igjen",
+    "income": "Inntekter",
+    "expense": "Utgifter",
+    "saving": "Sparing",
+    "budgetUsed": "Budsjett brukt",
+    "budgetUsedPercent": "{{percent}} %",
+    "pendingClose": "{{month}} ikke avsluttet",
+    "accumulated": "Akkumulert",
+    "expenseShareTitle": "Fordeling av utgifter",
+    "check": {
+      "title": "Månedssjekk",
+      "pending_one": "{{count}} ubetalt betaling",
+      "pending_other": "{{count}} ubetalte betalinger",
+      "overBudget_one": "{{count}} kategori over",
+      "overBudget_other": "{{count}} kategorier over"
+    },
+    "ladder": {
+      "title": "Stigen",
+      "caption": "Nivå {{index}} av {{total}}"
+    },
+    "goals": {
+      "title": "Mål",
+      "caption": "Tildelt {{covered}} av {{target}}",
+      "empty": "Lag ditt første mål"
+    }
+  },
+  "converter": {
+    "title": "Valutakalkulator",
+    "open": "Åpne valutakalkulatoren",
+    "close": "Lukk",
+    "amount": {
+      "label": "Beløp",
+      "placeholder": "0"
+    },
+    "from": "Fra",
+    "to": "Til",
+    "swap": "Bytt valutaer",
+    "result": "Resultat",
+    "rateAsOf": "Vekslingskurs per {{date}}",
+    "rateLine": "1 {{from}} = {{rate}} {{to}}",
+    "change": {
+      "up": "Opp {{percent}} % siden dagen før",
+      "down": "Ned {{percent}} % siden dagen før",
+      "flat": "Uendret siden dagen før"
+    },
+    "offlineNote": "Uten nett: bruker den sist lagrede kursen.",
+    "picker": {
+      "title": "Velg valutaen"
+    },
+    "manual": {
+      "title": "Ingen vekslingskurser ennå",
+      "body": "Du er uten nett, og ingen kurser er noen gang lastet ned. Skriv inn manuelt hvor mange {{to}} 1 {{from}} er verdt.",
+      "rateLabel": "Kurs {{from}} → {{to}}",
+      "placeholder": "11,13",
+      "save": "Bruk denne kursen",
+      "usingNote": "Kurs lagt inn manuelt {{date}}.",
+      "invalid": "Oppgi en gyldig kurs (f.eks. 11,13)."
+    },
+    "currencies": {
+      "EUR": "Euro",
+      "NOK": "Norsk krone",
+      "USD": "Amerikansk dollar",
+      "GBP": "Britisk pund",
+      "SEK": "Svensk krone",
+      "DKK": "Dansk krone",
+      "CHF": "Sveitsisk franc",
+      "AUD": "Australsk dollar",
+      "BRL": "Brasiliansk real",
+      "CAD": "Kanadisk dollar",
+      "CNY": "Kinesisk yuan",
+      "CZK": "Tsjekkisk koruna",
+      "HKD": "Hongkong-dollar",
+      "HUF": "Ungarsk forint",
+      "IDR": "Indonesisk rupiah",
+      "ILS": "Israelsk ny shekel",
+      "INR": "Indisk rupi",
+      "ISK": "Islandsk krone",
+      "JPY": "Japansk yen",
+      "KRW": "Sørkoreansk won",
+      "MXN": "Meksikansk peso",
+      "MYR": "Malaysisk ringgit",
+      "NZD": "Newzealandsk dollar",
+      "PHP": "Filippinsk peso",
+      "PLN": "Polsk zloty",
+      "RON": "Rumensk leu",
+      "SGD": "Singapore-dollar",
+      "THB": "Thailandsk baht",
+      "TRY": "Tyrkisk lira",
+      "ZAR": "Sørafrikansk rand"
+    }
+  },
+  "notifications": {
+    "closeReminder": {
+      "title": "Månedsavslutning",
+      "body": "Måneden er over. Sjekk Månedssjekken og bestem hva du vil gjøre med det som ble til overs."
+    }
+  },
+  "pro": {
+    "paywall": {
+      "title": "COOPER Pro",
+      "subtitle": "Lås opp hele COOPER med én betaling. Uten abonnement, uten reklame.",
+      "benefits": {
+        "ladder": "Hele Stigen: nivåer, gjeld, mål og guide",
+        "autoBudget": "Automatiske 50/30/20-budsjetter",
+        "goals": "Personlige sparemål",
+        "analytics": "Dags- og ukesvisninger og akkumulert saldo",
+        "converter": "Valutakalkulator og sekundær valuta",
+        "widgets": "Stor widget med Stigen, målene og fordelingen din"
+      },
+      "buy": "Lås opp for {{price}}",
+      "buyGeneric": "Lås opp COOPER Pro",
+      "oneTime": "Engangskjøp, for alltid.",
+      "restore": "Gjenopprett kjøp",
+      "close": "Lukk",
+      "legal": "Ved å kjøpe godtar du Bruksvilkårene og Personvernerklæringen.",
+      "errorTitle": "Kunne ikke fullføre",
+      "errorBody": "Vi klarte ikke å behandle kjøpet. Prøv igjen om et øyeblikk.",
+      "restoredTitle": "Ferdig!",
+      "restoredBody": "COOPER Pro er nå aktiv.",
+      "restoreNoneTitle": "Ingen kjøp",
+      "restoreNoneBody": "Vi fant ingen tidligere kjøp med denne Apple-ID-en.",
+      "redeem": "Løs inn kode",
+      "redeemErrorTitle": "Kunne ikke åpne",
+      "redeemErrorBody": "Vi klarte ikke å åpne innløsing av koder. Prøv igjen om et øyeblikk.",
+      "active": "COOPER Pro er aktiv",
+      "activeBody": "Alt er låst opp. Du kan lukke dette vinduet."
+    },
+    "lock": {
+      "badge": "Pro",
+      "title": "Pro-funksjon",
+      "body": "Lås opp denne funksjonen med COOPER Pro.",
+      "cta": "Se COOPER Pro"
+    },
+    "surfaces": {
+      "ladder": {
+        "title": "Stige Pro",
+        "debtsTitle": "Gjeld",
+        "goalsTitle": "Personlige mål",
+        "editTitle": "Dine tall"
+      },
+      "analytics": {
+        "title": "Avansert analyse"
+      },
+      "goals": {
+        "title": "Sparemål"
+      },
+      "check": {
+        "title": "Månedssjekk"
+      }
+    },
+    "settings": {
+      "title": "COOPER Pro",
+      "active": "COOPER Pro er aktiv",
+      "activeHint": "Takk for kjøpet. Alt er låst opp.",
+      "upsell": "Bli Pro",
+      "restore": "Gjenopprett kjøp",
+      "restoreHint": "Har du allerede kjøpt den? Hent den tilbake på denne enheten.",
+      "restored": "COOPER Pro er gjenopprettet.",
+      "restoreNone": "Vi fant ingen tidligere kjøp.",
+      "restoreError": "Kunne ikke gjenopprette. Prøv igjen.",
+      "redeem": "Løs inn kode",
+      "redeemHint": "Har du en App Store-kode? Løs den inn her.",
+      "redeemOpened": "Skriv inn koden i Apple-vinduet. COOPER Pro aktiveres av seg selv så snart Apple bekrefter den.",
+      "redeemError": "Kunne ikke åpne innløsing av koder. Prøv igjen.",
+      "upsellHint": "Stige, auto-budsjett og mål."
+    },
+    "invite": {
+      "title": "Mer med Pro",
+      "cta": "Se COOPER Pro"
+    }
+  }
+}

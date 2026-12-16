@@ -1,0 +1,903 @@
+{
+  "common": {
+    "appName": "COOPER",
+    "tabs": {
+      "dashboard": "Übersicht",
+      "registro": "Buchungen",
+      "hierarchy": "Leiter",
+      "ajustes": "Einstellungen"
+    },
+    "period": {
+      "day": "Tag",
+      "week": "Woche",
+      "month": "Monat"
+    },
+    "datePicker": {
+      "open": "Datum wählen",
+      "close": "Kalender schließen",
+      "title": "Datum wählen",
+      "done": "Fertig"
+    },
+    "a11y": {
+      "monthSelector": "Monatsauswahl",
+      "selectMonth": "{{month}} anzeigen",
+      "periodSelector": "Zeitraumauswahl"
+    }
+  },
+  "finance": {
+    "categories": {
+      "salario": "Gehalt",
+      "negocio": "Geschäft",
+      "inversiones": "Investitionen",
+      "otrosIngresos": "Sonstige Einnahmen",
+      "vivienda": "Wohnen",
+      "alimentacion": "Lebensmittel",
+      "transporte": "Transport",
+      "servicios": "Nebenkosten",
+      "ocio": "Freizeit",
+      "salud": "Gesundheit",
+      "educacion": "Bildung",
+      "deuda": "Schulden",
+      "otrosGastos": "Sonstige Ausgaben",
+      "ahorro": "Sparen",
+      "inversionAhorro": "Investition",
+      "retiroAhorro": "Sparentnahme"
+    },
+    "currencies": {
+      "NOK": "Norwegische Krone",
+      "EUR": "Euro",
+      "USD": "US-Dollar",
+      "GBP": "Britisches Pfund",
+      "MXN": "Mexikanischer Peso",
+      "BRL": "Brasilianischer Real",
+      "PEN": "Peruanischer Sol",
+      "ARS": "Argentinischer Peso",
+      "COP": "Kolumbianischer Peso",
+      "CLP": "Chilenischer Peso"
+    }
+  },
+  "hierarchy": {
+    "title": "Leiter",
+    "currentLevel": "Stufe {{index}} von 5",
+    "empty": {
+      "title": "Hier starten",
+      "body": "Gehalt und Ausgaben für deine Stufe.",
+      "cta": "Hinzufügen"
+    },
+    "levels": {
+      "starterCushion": {
+        "name": "Startpolster",
+        "description": "Lege {{amount}} für Unvorhergesehenes zurück."
+      },
+      "expensiveDebts": {
+        "name": "Teure Schulden",
+        "description": "Schulden über 8 % Effektivzins tilgen."
+      },
+      "emergencyFund": {
+        "name": "Notgroschen",
+        "description": "6 Monate wesentliche Ausgaben."
+      },
+      "future": {
+        "name": "Zukunft",
+        "description": "Monatlich in Vorsorge oder Investition einzahlen."
+      },
+      "goals": {
+        "name": "Ziele",
+        "description": "Spare für das, was dich freut."
+      }
+    },
+    "state": {
+      "completed": "Abgeschlossen",
+      "current": "Du bist hier",
+      "locked": "Später"
+    },
+    "ring": {
+      "percent": "{{percent}} %",
+      "step": "{{index}}/{{total}}"
+    },
+    "progress": {
+      "remaining": "Es fehlen noch {{amount}}",
+      "remainingCaption": "Noch zu sparen",
+      "debtRemaining": "Offene Schulden: {{amount}}",
+      "debtRemainingCaption": "Offene Schulden",
+      "target": "Ziel: {{amount}}"
+    },
+    "form": {
+      "edit": "Bearbeiten",
+      "title": "Deine Daten",
+      "monthlySalary": {
+        "label": "Nettogehalt · optional",
+        "help": "Netto nach Steuern. Fürs Sparziel. Leer = automatisch, wenn Signal da.",
+        "autoRecurring": "Leer → {{amount}} (festes Gehalt)",
+        "autoCloses_one": "Leer → {{amount}} (letzter Abschluss)",
+        "autoCloses_other": "Leer → {{amount}} (Median · {{count}} Abschlüsse)"
+      },
+      "monthlyExpenses": {
+        "label": "Wesentliche Ausgaben pro Monat",
+        "help": "Wohnen, Essen, Nebenkosten, Transport… Leer = automatisch bei Abschlüssen.",
+        "autoCloses_one": "Leer → {{amount}} (letzter Abschluss)",
+        "autoCloses_other": "Leer → {{amount}} (Median · {{count}} Abschlüsse)"
+      },
+      "savings": {
+        "label": "Anfängliche Ersparnisse · optional",
+        "help": "Was du vor COOPER schon gespart hattest. Danach zählt das Buch."
+      },
+      "investsMonthly": {
+        "label": "Ich zahle in meine Zukunft ein",
+        "help": "Automatisch misst Investitions-Abschlüsse. Ja = außerhalb der App; Nein = nicht.",
+        "options": {
+          "auto": "Automatisch",
+          "yes": "Ja",
+          "no": "Nein"
+        },
+        "autoYes_one": "Letzter Abschluss: Einzahlung in Investition.",
+        "autoYes_other": "Einzahlung in Investition in {{count}} Abschlüssen.",
+        "autoNo_one": "Letzter Abschluss: keine Investitions-Einzahlung.",
+        "autoNo_other": "Nicht alle {{count}} Abschlüsse zahlen in Investition ein.",
+        "autoUnknown": "Noch keine Abschlüsse zum Messen."
+      },
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "errors": {
+        "invalidAmount": "Gib einen gültigen Betrag ein.",
+        "expensesRequired": "Wir brauchen deine wesentlichen Ausgaben: Es gibt noch keine abgeschlossenen Monate, um sie zu berechnen.",
+        "saveFailed": "Wir konnten deine Daten nicht speichern. Bitte versuch es erneut.",
+        "expensesPositive": "Die wesentlichen Ausgaben müssen größer als 0 sein.",
+        "salaryPositive": "Das Gehalt muss größer als 0 sein; lass das Feld leer, wenn du keins angeben möchtest.",
+        "salaryPositiveAuto": "Das Gehalt muss größer als 0 sein. Leere das Feld, um den berechneten Wert zu verwenden.",
+        "expensesPositiveAuto": "Die wesentlichen Ausgaben müssen größer als 0 sein. Leere das Feld, um den berechneten Wert zu verwenden."
+      },
+      "updatedAt": "Aktualisiert am {{date}}",
+      "includesLedger": "Enthält {{amount}} Sparen aus den Buchungen seit dem {{date}}."
+    },
+    "derived": {
+      "salaryCloses_one": "Gehalt {{amount}} · letzter Abschluss",
+      "salaryCloses_other": "Gehalt {{amount}} · Median von {{count}} Abschlüssen",
+      "salaryRecurring": "Gehalt {{amount}} · festes Gehalt",
+      "salaryRegistered": "Gehalt {{amount}} · Gehalt dieses Monats (vorläufig)",
+      "expensesCloses_one": "Wesentliches {{amount}} · letzter Abschluss",
+      "expensesCloses_other": "Wesentliches {{amount}} · Median von {{count}} Abschlüssen",
+      "investsYes_one": "Zukunft: Einzahlung in Investition (letzter Abschluss)",
+      "investsYes_other": "Zukunft: Einzahlung in Investition ({{count}} Abschlüsse)",
+      "investsNo_one": "Zukunft: keine Investitions-Einzahlung (letzter Abschluss)",
+      "investsNo_other": "Zukunft: nicht alle {{count}} Abschlüsse zahlen ein",
+      "investsUnknown": "Zukunft: noch keine Abschlüsse zum Messen"
+    },
+    "guide": {
+      "open": "So funktioniert die Leiter",
+      "title": "So funktioniert die Leiter",
+      "done": "Fertig",
+      "a11ySection": "Erklären: {{section}}",
+      "intro": "Die Leiter ist die Methode von COOPER: fünf Stufen der Reihe nach, und jede sagt dir deinen nächsten Schritt mit dem Geld. Dieser Leitfaden erklärt jedes Werkzeug – komm jederzeit über das „?“ zurück.",
+      "levels": {
+        "title": "Die 5 Stufen",
+        "body": "1 · Startpolster — eine erste Atempause, um nicht mehr von der Hand in den Mund zu leben.\n2 · Teure Schulden — tilge zuerst die über 8 % effektivem Jahreszins: keine Ersparnis bringt so viel, wie diese Schuld kostet.\n3 · Notgroschen — bis zu 6 Monate deiner wesentlichen Ausgaben, damit dich ein Missgeschick nicht umwirft.\n4 · Zukunft — mit gesicherter Basis zahlst du jeden Monat in Investition oder Altersvorsorge ein.\n5 · Ziele — persönliche Ziele mit Namen und Betrag; die Stufe, die nie endet.\n\nDer Ring zeigt deinen Fortschritt, und die hervorgehobene Stufe ist dein nächster Schritt. Die Stufen werden an deinem liquiden Spartopf gemessen: dem, was du als Sparen in den Buchungen zurücklegst."
+      },
+      "data": {
+        "title": "Deine Daten und die Automatik",
+        "body": "Das Formular ist für DEINE Werte; ein Feld leer zu lassen bedeutet „automatisch“: Cooper misst es für dich und sagt immer, woher es stammt. Die App schreibt nie in deine Felder – ein gewählter Wert ändert sich nicht von selbst.\n\n· Gehalt: leer nutzt, in dieser Reihenfolge, den Median deiner Abschlüsse mit Gehalt, dein festes Gehalt oder das diesen Monat erfasste Gehalt. Daraus ergibt sich dein Sparziel (die 20 % der 50/30/20-Regel).\n· Wesentliche Ausgaben: werden aus deinen abgeschlossenen Monaten gemessen; ohne Abschlüsse musst du sie eintippen (der Notgroschen hängt davon ab).\n· Anfängliche Ersparnisse: was du schon vor COOPER hattest; ab da zählt dein Sparen über die Buchungen.\n· Ich zahle in meine Zukunft ein: bei „Automatisch“ wird es aus deinen letzten Abschlüssen gemessen."
+      },
+      "debts": {
+        "title": "Deine Schulden",
+        "body": "Erfasse jede Schuld mit ihrem offenen Betrag und markiere die über 8 % effektivem Jahreszins als „teuer“: nur diese blockieren Stufe 2.\n\n· Den offenen Betrag tippst du selbst ein, und er ändert sich nie von selbst. Wenn du deine Zahlungen aus den Buchungen verknüpfst (Ausgabe mit Kategorie Schulden), zeigt die Schuld „Bezahlt seit deiner letzten Aktualisierung“, damit du sie mit der Zahl vor Augen aktualisierst.\n· Eine abbezahlte Schuld wird als beglichen markiert, nicht gelöscht: dein Fortschritt geht nie zurück.\n· Wenn du die monatliche Rate jeder teuren Schuld hinzufügst, sagen wir dir, wann du von allen frei bist."
+      },
+      "goals": {
+        "title": "Deine Ziele",
+        "body": "Ziele teilen deinen Spartopf in benannte Umschläge auf („Reise“, „Laptop“…). Einem Ziel Geld zuzuweisen schafft kein neues Geld und rührt die Buchungen nicht an: Es ist eine visuelle Aufteilung dessen, was du bereits gespart hast.\n\n· Sie teilen sich den Topf mit deinem Polster und deinem Notgroschen; weist du mehr zu, als vorhanden ist, warnen wir dich – nichts passt sich von selbst an.\n· Mit einem Zieldatum schlagen wir dir das monatliche Tempo vor, um es zu erreichen.\n· Wenn du ein Ziel erreichst, markiere es als geschafft: Es gibt seinen Anteil an den Topf zurück. Du siehst sie auch in der Übersicht, indem du die Karte des Sparziels wischst."
+      },
+      "close": {
+        "title": "Der Monatsabschluss",
+        "body": "Den Monat abzuschließen ist das Ritual, das die Leiter speist: Aus deinen abgeschlossenen Monaten ergeben sich die Mediane von Gehalt und wesentlichen Ausgaben, die Messung deiner Einzahlungen in die Zukunft und die Übertragung des Übrigen ins Sparen.\n\nMach es über den Monats-Check der Übersicht, wenn der Monat vorbei ist; dort kannst du eine Erinnerung für den 1. aktivieren. Bis du abschließt, nutzen einige Automatiken vorläufige Signale (wie das diesen Monat erfasste Gehalt) und sagen es dir."
+      }
+    },
+    "sections": {
+      "path": "Der ganze Weg",
+      "savingsGoal": "Sparziel",
+      "debts": "Deine Schulden",
+      "personalGoals": "Deine Ziele"
+    },
+    "savingsGoal": {
+      "caption": "{{percent}} % vom Gehalt · 50/30/20",
+      "noSalary": "Gehalt unter „Bearbeiten“ eintragen, um das Ziel zu sehen.",
+      "monthly": "Pro Monat",
+      "quarterly": "Pro Quartal",
+      "halfYearly": "Pro Halbjahr",
+      "yearly": "Pro Jahr"
+    },
+    "debts": {
+      "pending": "Offene Schulden",
+      "freeBy": "Frei von teuren Schulden im {{month}}",
+      "noPayment": "Füge die monatliche Rate jeder teuren Schuld hinzu, und wir sagen dir, wann du von allen frei bist.",
+      "none": "Du hast keine Schulden erfasst. Diese Stufe ist geschafft.",
+      "noneExpensive": "Du hast Schulden erfasst, aber keine teuren: Sie blockieren deine Leiter nicht.",
+      "unnamed": "Unbenannte Schuld",
+      "add": "Schuld hinzufügen",
+      "editHint": "Tippe, um diese Schuld zu bearbeiten.",
+      "expensiveChip": "Teuer",
+      "settledChip": "Beglichen",
+      "paidPercent": "{{percent}} % bezahlt",
+      "rowPayoff": "Abbezahlt im {{month}}",
+      "due": "Fällig im {{month}}",
+      "stale_one": "Seit letztem Monat nicht aktualisiert",
+      "stale_other": "Seit {{count}} Monaten nicht aktualisiert",
+      "paidSince": "Bezahlt seit deiner letzten Aktualisierung: {{amount}}",
+      "form": {
+        "addTitle": "Neue Schuld",
+        "editTitle": "Schuld bearbeiten",
+        "name": {
+          "label": "Name",
+          "placeholder": "Autokredit, Kreditkarte…"
+        },
+        "outstanding": {
+          "label": "Noch offen",
+          "help": "Was du heute noch zurückzahlen musst."
+        },
+        "original": {
+          "label": "Ursprünglicher Betrag · optional",
+          "help": "Falls bekannt, messen wir, wie viel du abbezahlt hast."
+        },
+        "payment": {
+          "label": "Monatsrate · optional",
+          "help": "Monatliche Rate. Damit projizieren wir die Tilgung (ohne Zinsen)."
+        },
+        "due": {
+          "label": "Frist · optional",
+          "placeholder": "6/2030",
+          "help": "Monat, in dem die Frist endet, falls vorhanden."
+        },
+        "expensive": {
+          "label": "Teure Schuld (>8 % Effektivzins)",
+          "help": "Nur teure Schulden blockieren Stufe 2."
+        },
+        "settle": "Als beglichen markieren",
+        "reopen": "Wieder aktivieren",
+        "delete": "Löschen",
+        "deleteTitle": "Diese Schuld löschen?",
+        "deleteBody": "Löschen ist für Fehler. Wenn du sie fertig abbezahlt hast, markiere sie als beglichen und behalte deinen Fortschritt.",
+        "errors": {
+          "outstandingRequired": "Gib an, wie viel du noch zahlen musst.",
+          "invalidMonth": "Verwende das Format 6/2030."
+        }
+      }
+    },
+    "personalGoals": {
+      "empty": {
+        "title": "Spare für das, was dich begeistert",
+        "body": "Benenne ein Ziel und verteile dein Sparen in Umschläge.",
+        "cta": "Mein erstes Ziel erstellen"
+      },
+      "add": "Ziel hinzufügen",
+      "editHint": "Tippe, um dieses Ziel zu bearbeiten.",
+      "progressOf": "{{assigned}} von {{target}}",
+      "fundedPercent": "{{percent}} % zurückgelegt",
+      "pace": "Bis {{month}}: leg ~{{amount}} pro Monat zurück",
+      "reachedChip": "✓ Erreicht",
+      "markAchieved": "Als geschafft markieren",
+      "achievedTitle": "Geschafft",
+      "achievedChip": "Geschafft",
+      "unassigned": "Nicht zugewiesen: {{amount}}",
+      "overAssigned": "Du hast {{amount}} zu viel zugewiesen. Nichts passt sich von allein an.",
+      "sharedPool": "Teilen den Topf mit Polster und Notgroschen (noch unvollständig).",
+      "form": {
+        "addTitle": "Neues Ziel",
+        "editTitle": "Ziel bearbeiten",
+        "name": {
+          "label": "Name",
+          "placeholder": "Reise nach Japan, Anzahlung für die Wohnung…"
+        },
+        "target": {
+          "label": "Zielbetrag",
+          "help": "Was du zusammenbekommen willst. Ändert sich nicht von allein."
+        },
+        "assigned": {
+          "label": "Bereits beiseitegelegt · optional",
+          "help": "Nicht zugewiesen: {{amount}}"
+        },
+        "due": {
+          "label": "Zieldatum · optional",
+          "placeholder": "6/2027",
+          "help": "Monat, bis wann du es erreichen willst; schlägt ein Tempo vor."
+        },
+        "overAssignWarning": "Mehr als unzugewiesen. Du kannst es trotzdem speichern.",
+        "achieve": "Als geschafft markieren",
+        "reopen": "Wieder aktivieren",
+        "delete": "Löschen",
+        "deleteTitle": "Dieses Ziel löschen?",
+        "deleteBody": "Das Ziel und seine Aufteilung verschwinden. Dein Sparen ändert sich nicht: Du reservierst es nur nicht mehr dafür.",
+        "errors": {
+          "nameRequired": "Gib deinem Ziel einen Namen.",
+          "targetRequired": "Gib an, wie viel du zusammenbekommen willst.",
+          "invalidMonth": "Verwende das Format 6/2027."
+        }
+      }
+    },
+    "a11y": {
+      "levelProgress": "{{name}}: {{percent}} Prozent abgeschlossen",
+      "ring": "Leiter mit {{total}} Stufen: Du bist auf Stufe {{index}}, {{name}}",
+      "ringProgress": "Leiter mit {{total}} Stufen: Du bist auf Stufe {{index}}, {{name}}, zu {{percent}} % abgeschlossen"
+    }
+  },
+  "registro": {
+    "title": "Buchungen",
+    "add": "Bewegung hinzufügen",
+    "type": {
+      "income": "Einnahme",
+      "expense": "Ausgabe",
+      "saving": "Sparen"
+    },
+    "status": {
+      "pending": "Offen",
+      "recurring": "Fest"
+    },
+    "empty": {
+      "title": "Keine Bewegungen",
+      "body": "Füge die erste hinzu.",
+      "periodTitle": "Nichts in diesem Zeitraum",
+      "periodBody": "Filter ändern oder eine hinzufügen."
+    },
+    "form": {
+      "titleNew": "Neue Bewegung",
+      "titleEdit": "Bewegung bearbeiten",
+      "date": {
+        "label": "Datum",
+        "help": "Nur Ziffern; Schrägstriche erscheinen selbst. Z. B. {{example}}"
+      },
+      "category": {
+        "label": "Kategorie"
+      },
+      "debt": {
+        "label": "Verknüpfte Schuld · optional",
+        "help": "Optional. Die Leiter zeigt, was seit deiner letzten Aktualisierung bezahlt wurde.",
+        "empty": "Keine aktiven Schulden in der Leiter.",
+        "a11y": "Mit der Schuld {{debt}} verknüpfen"
+      },
+      "concept": {
+        "label": "Konzept",
+        "help": "Kurze Beschreibung der Bewegung.",
+        "placeholder": "Wocheneinkauf…"
+      },
+      "amount": {
+        "label": "Betrag"
+      },
+      "paid": {
+        "label": "Bezahlt",
+        "help": "Ausschalten, wenn noch ausstehend; erscheint im Monatscheck."
+      },
+      "recurring": {
+        "label": "Jeden Monat wiederholen",
+        "help": "Wird jeden Monat automatisch als ausstehend angelegt. Bei anderem Betrag den Monat bearbeiten.",
+        "startLabel": "Begann am · optional",
+        "startHelp": "Wenn es schon lief, füllt das Datum der ersten Zahlung die Monate bis heute als bezahlt.",
+        "forever": "Lebenslang",
+        "until": "Bis zu einem Datum",
+        "endLabel": "Enddatum",
+        "endHelp": "Letzter enthaltener Monat.",
+        "manageTitle": "Wiederkehrende Bewegung",
+        "manageBody": "Wiederholt sich jeden Monat. Bereits erstellte Monate bleiben unberührt.",
+        "stop": "Ab diesem Monat nicht mehr wiederholen",
+        "errors": {
+          "invalidStart": "Gib ein gültiges Startdatum vor dem Datum der Bewegung ein (zum Beispiel {{example}}).",
+          "invalidEnd": "Gib ein gültiges Enddatum nach dem Datum der Bewegung ein (zum Beispiel {{example}})."
+        }
+      },
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "deleteConfirm": "Sicher? Tippe erneut zum Löschen",
+      "errors": {
+        "invalidDate": "Gib ein gültiges Datum ein (zum Beispiel {{example}}).",
+        "invalidAmount": "Gib einen gültigen Betrag größer als null ein.",
+        "conceptRequired": "Gib eine Beschreibung ein.",
+        "categoryRequired": "Wähle eine Kategorie.",
+        "saveFailed": "Wir konnten die Bewegung nicht speichern. Bitte versuch es erneut."
+      }
+    },
+    "a11y": {
+      "edit": "{{concept}} bearbeiten",
+      "overBudget": "{{category}} überschreitet diesen Monat ihr Budget"
+    }
+  },
+  "dashboard": {
+    "title": "Übersicht",
+    "totals": {
+      "income": "Einnahmen",
+      "expense": "Ausgaben",
+      "balance": "Saldo",
+      "savings": "Ersparnisse",
+      "remaining": "Übriges Geld",
+      "spent": "Ausgegeben",
+      "accumulated": "Kumulierter Saldo",
+      "secondaryApprox": "≈ {{amount}}"
+    },
+    "accumulated": {
+      "subtitle": "bis {{month}}",
+      "galleryLine": "Kum.: {{amount}}"
+    },
+    "budgetUsed": {
+      "title": "Budget genutzt",
+      "percent": "{{percent}} %",
+      "none": "Keine Budgets diesen Monat"
+    },
+    "savingsGoal": {
+      "title": "Monatliches Sparziel",
+      "percent": "{{percent}} %",
+      "detail": "{{achieved}} von {{goal}}",
+      "caption": "Zählt das diesen Monat erfasste Sparen; Entnahmen werden abgezogen.",
+      "reached": "Ziel erreicht",
+      "noSalary": "Füge dein Nettogehalt in der Leiter hinzu, und hier siehst du, wie viel dir zu deinem monatlichen Sparziel fehlt.",
+      "derivedCloses": "Gehalt: Median deiner Abschlüsse mit Gehalt.",
+      "derivedRecurring": "Gehalt: dein festes Gehalt.",
+      "derivedRegistered": "Gehalt: dein in {{month}} erfasstes Gehalt."
+    },
+    "sections": {
+      "budgetVsReal": "Budget vs. Ist",
+      "incomeByCategory": "Einnahmen nach Kategorie",
+      "savingsByCategory": "Ersparnisse nach Kategorie",
+      "expenseShare": "Ausgabenverteilung",
+      "monthlySummary": "Monatsübersicht",
+      "monthlyCheck": "Monats-Check",
+      "fixedExpenses": "Fixkosten",
+      "variableExpenses": "Variable Kosten",
+      "expenseByCategory": "Ausgaben nach Kategorie",
+      "charts": "Diagramme"
+    },
+    "check": {
+      "pending_one": "{{count}} Bewegung mit offener Zahlung ({{amount}})",
+      "pending_other": "{{count}} Bewegungen mit offener Zahlung ({{amount}})",
+      "pendingNone": "Keine Bewegungen mit offener Zahlung",
+      "overBudget_one": "{{count}} Kategorie über Budget",
+      "overBudget_other": "{{count}} Kategorien über Budget",
+      "overBudgetNone": "Alle Kategorien im Budget",
+      "closedOn": "Monat abgeschlossen am {{date}}",
+      "closedSaved": "Beim Abschluss hast du {{amount}} als Sparen zurückgelegt",
+      "leftoverPrompt": "Diesen Monat sind {{amount}} übrig. Als Sparen zurücklegen?",
+      "amountLabel": "Zurückzulegender Betrag",
+      "amountError": "Gib einen gültigen Betrag ein",
+      "setAsideAndClose": "Zurücklegen und abschließen",
+      "closeWithout": "Ohne Zurücklegen abschließen",
+      "closeMonth": "Monat abschließen",
+      "noLeftover": "Diesen Monat ist kein Geld übrig geblieben.",
+      "negativeHint": "Wenn du dafür Ersparnisse angezapft hast, erfasse es als „Sparentnahme“ in den Buchungen.",
+      "closeConcept": "Abschluss {{month}}",
+      "reminderPrompt": "Soll ich dich am 1. erinnern, wenn der nächste Monat abgeschlossen werden kann?",
+      "reminderCta": "Erinnere mich am 1.",
+      "reminderDenied": "Benachrichtigungen sind für COOPER blockiert. Aktiviere sie in den iOS-Einstellungen.",
+      "staleDebts_one": "{{count}} Schuld diesen Monat nicht aktualisiert: prüf sie in der Leiter.",
+      "staleDebts_other": "{{count}} Schulden diesen Monat nicht aktualisiert: prüf sie in der Leiter."
+    },
+    "budget": {
+      "planned": "Budget: {{amount}}",
+      "none": "Kein Budget",
+      "over": "+{{amount}}",
+      "under": "{{amount}} Spielraum",
+      "exact": "Genau im Budget",
+      "editTitle": "Budget für {{category}}",
+      "help": "Lass es leer oder auf null, um das Budget zu entfernen.",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "errors": {
+        "invalidAmount": "Gib einen gültigen Betrag ein.",
+        "saveFailed": "Wir konnten das Budget nicht speichern. Bitte versuch es erneut."
+      }
+    },
+    "goalsCard": {
+      "title": "Persönliche Ziele",
+      "percent": "{{percent}} %",
+      "detail": "Zugewiesen {{covered}} von {{target}}",
+      "empty": "Erstelle persönliche Ziele in der Leiter, und hier siehst du ihren Fortschritt.",
+      "more_one": "+{{count}} weiteres Ziel",
+      "more_other": "+{{count}} weitere Ziele",
+      "a11yGoal": "{{goal}}: {{percent}} Prozent"
+    },
+    "savingsPager": {
+      "pin": "Als Hauptkarte anheften",
+      "pinned": "Hauptkarte",
+      "a11yPin": "Diese Karte als Hauptkarte anheften",
+      "a11yPinned": "Diese Karte ist die Hauptkarte",
+      "a11yPage": "Karte {{current}} von {{total}}. Zum Wechseln wischen."
+    },
+    "autoBudget": {
+      "badge": "Auto",
+      "configure": "Auto",
+      "title": "Automatische Budgets",
+      "intro": "Cooper teilt dein Gehalt nach der 50/30/20-Regel auf: 50 % für Notwendiges und 30 % für Wünsche, gewichtet nach dem, was du in den letzten 3 Monaten ausgegeben hast. Die verbleibenden 20 % sind dein Sparziel. Verdienst du nächsten Monat anders, formen sich die Budgets von selbst neu; bearbeitest du eins von Hand, wird es diesen Monat manuell.",
+      "needsSection": "Notwendiges · 50 %",
+      "wantsSection": "Wünsche · 30 %",
+      "salaryRegistered": "Mit deinem Gehalt aus {{month}}: {{amount}}",
+      "salaryFallback": "Mit deinem geschätzten Gehalt: {{amount}} (bis du das Gehalt des Monats erfasst)",
+      "salaryNone": "Erfasse dein Gehalt in den Buchungen (oder dein Gehalt in der Leiter), damit Cooper Budgets berechnen kann.",
+      "cooperAmount": "Cooper: {{amount}}",
+      "manualOverride": "Diesen Monat manuell: dein Wert zählt.",
+      "exhaustedNeeds": "Deine manuellen Budgets nutzen bereits die vollen 50 % für Notwendiges; Cooper hat dort keinen Spielraum zum Aufteilen.",
+      "exhaustedWants": "Deine manuellen Budgets nutzen bereits die vollen 30 % für Wünsche; Cooper hat dort keinen Spielraum zum Aufteilen.",
+      "done": "Fertig",
+      "a11y": {
+        "open": "Automatische Budgets konfigurieren",
+        "toggle": "Automatisches Budget für {{category}}"
+      }
+    },
+    "charts": {
+      "monthlyTitle": "Einnahmen vs. Ausgaben",
+      "waterfallTitle": "Saldoentwicklung",
+      "others": "Rest",
+      "a11y": {
+        "monthGroup": "{{month}}: Einnahmen {{income}}, Ausgaben {{expense}}",
+        "waterfallStep": "{{label}}: {{amount}}",
+        "expenseShare": "{{category}}: {{percent}} Prozent der Ausgaben"
+      }
+    },
+    "empty": {
+      "title": "Noch nichts zu zeigen",
+      "body": "Sobald du Bewegungen dieses Monats erfasst, siehst du hier deine Zahlen.",
+      "periodTitle": "Keine Bewegungen",
+      "periodBody": "In diesem Zeitraum gibt es keine Bewegungen."
+    },
+    "a11y": {
+      "editBudget": "Budget für {{category}} bearbeiten",
+      "monthCard": "Übersicht für {{month}} anzeigen"
+    },
+    "pendingClose": {
+      "title": "{{month}} ist noch offen",
+      "body": "Prüf den Monats-Check und entscheide, was mit dem Übrigen geschehen soll."
+    },
+    "analysis": {
+      "expand": "Analysen anzeigen",
+      "collapse": "Analysen ausblenden"
+    },
+    "layout": {
+      "title": "Übersicht anpassen",
+      "open": "Übersicht anpassen",
+      "done": "Fertig",
+      "intro": "Wähle, was du siehst und in welcher Reihenfolge. Ziehe die Zeilen; Restgeld bleibt immer oben.",
+      "remainingLocked": "Immer sichtbar",
+      "reset": "Reihenfolge zurücksetzen",
+      "sections": {
+        "remaining": "Restgeld",
+        "totals": "Einnahmen, Ausgaben und Budget",
+        "accumulated": "Saldo bislang",
+        "monthGallery": "Monatsübersicht",
+        "savingsGoals": "Sparziel",
+        "budgetVsReal": "Budget vs. Ist",
+        "expenseShare": "Ausgabenverteilung",
+        "incomeByCategory": "Einnahmen nach Kategorie",
+        "savingsByCategory": "Ersparnisse nach Kategorie",
+        "monthlyCheck": "Monats-Check",
+        "charts": "Diagramme"
+      },
+      "a11y": {
+        "toggle": "{{section}} ein- oder ausblenden",
+        "drag": "{{section}} ziehen",
+        "dragHint": "Gedrückt halten und ziehen, um die Reihenfolge zu ändern"
+      }
+    }
+  },
+  "ajustes": {
+    "title": "Einstellungen",
+    "theme": {
+      "title": "Erscheinungsbild",
+      "options": {
+        "dark": "Dunkel",
+        "light": "Hell",
+        "system": "System"
+      }
+    },
+    "language": {
+      "title": "Sprache",
+      "options": {
+        "es": "Español",
+        "en": "English",
+        "de": "Deutsch",
+        "it": "Italiano",
+        "no": "Norsk",
+        "pt": "Português",
+        "system": "System"
+      }
+    },
+    "currency": {
+      "title": "Währung",
+      "example": "Beispiel: {{amount}}",
+      "warning": "Eine andere Währung rechnet gespeicherte Beträge nicht um."
+    },
+    "secondary": {
+      "title": "Zweitwährung",
+      "none": "Keine",
+      "pickerLabel": "Währung",
+      "help": "Zeigt unter dem übrigen Geld dessen ungefähren Gegenwert (≈) in einer anderen Währung, mit dem täglichen Referenzkurs der EZB. Nur zur Information: Deine Bewegungen bleiben in {{currency}}.",
+      "unsupported": "Deine Hauptwährung ({{currency}}) hat keinen EZB-Referenzkurs, daher kann der Gegenwert nicht angezeigt werden.",
+      "openConverter": "Umrechner öffnen"
+    },
+    "security": {
+      "title": "Sicherheit",
+      "biometric": {
+        "label": "Mit {{method}} sperren",
+        "description": "Fragt beim Öffnen der App oder bei der Rückkehr nach {{method}} (oder dem Gerätecode).",
+        "unenrolled": "Du hast {{method}} nicht eingerichtet; es wird der Gerätecode verwendet. Du kannst es in den iOS-Einstellungen aktivieren.",
+        "unavailable": "Dieses Gerät hat weder Face ID noch Touch ID."
+      }
+    },
+    "data": {
+      "title": "Daten",
+      "exportBackup": {
+        "title": "Backup exportieren",
+        "description": "Speichert all deine Daten (Bewegungen, Budgets, Einstellungen und Leiter) in einer Datei, um sie auf einem anderen Gerät wiederherzustellen.",
+        "last": "Letztes Backup: {{date}}",
+        "never": "Du hast noch kein Backup erstellt."
+      },
+      "exportCsv": {
+        "title": "Bewegungen exportieren (CSV)",
+        "description": "Die Buchungen als Datei für Tabellenkalkulationen (Excel, Numbers)."
+      },
+      "restore": {
+        "title": "Backup wiederherstellen",
+        "description": "Ersetzt die Daten der App durch die aus einer Backup-Datei.",
+        "previewTitle": "Backup bereit zum Wiederherstellen",
+        "movements": "Bewegungen: {{count}}",
+        "details": "Budgets: {{budgets}} · Feste: {{recurring}}",
+        "exportedAt": "Backup erstellt am {{date}}",
+        "warning": "Das Wiederherstellen ersetzt ALLE aktuellen Daten der App. Diese Aktion kann nicht rückgängig gemacht werden.",
+        "confirm": "Wiederherstellen",
+        "cancel": "Abbrechen",
+        "done": "Backup erfolgreich wiederhergestellt."
+      },
+      "csv": {
+        "date": "Datum",
+        "type": "Typ",
+        "category": "Kategorie",
+        "concept": "Beschreibung",
+        "amount": "Betrag",
+        "status": "Status",
+        "paid": "Bezahlt",
+        "pending": "Offen"
+      },
+      "errors": {
+        "exportFailed": "Wir konnten die Datei nicht erstellen. Bitte versuch es erneut.",
+        "restoreFailed": "Wir konnten die Wiederherstellung nicht abschließen. Bitte versuch es erneut.",
+        "unsupportedVersion": "Dieses Backup stammt aus einer neueren Version von COOPER. Aktualisiere die App, um es wiederherzustellen.",
+        "invalidFile": "Die Datei ist kein gültiges COOPER-Backup."
+      }
+    },
+    "reset": {
+      "title": "Daten löschen",
+      "action": "Alle Daten löschen",
+      "description": "Entfernt deine Bewegungen, Budgets, festen Posten, Ersparnisse, Schulden und Ziele, um von vorn zu beginnen. Deine Einstellungen (Währung, Sprache, Erscheinungsbild) bleiben erhalten.",
+      "hint": "Mach vorher ein Backup, wenn du sie behalten möchtest.",
+      "confirmTitle": "Alle Daten löschen?",
+      "warning": "ALLE deine Bewegungen, Budgets, festen Posten, Ersparnisse, Schulden und Ziele werden gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "confirm": "Alles löschen",
+      "cancel": "Abbrechen",
+      "done": "Daten gelöscht. Du beginnst von vorn.",
+      "error": "Wir konnten die Daten nicht löschen. Bitte versuch es erneut."
+    },
+    "help": {
+      "title": "Hilfe",
+      "intro": {
+        "title": "Einführung ansehen",
+        "description": "Sieh dir die vier Willkommensbildschirme mit der COOPER-Methode noch einmal an."
+      }
+    },
+    "errors": {
+      "saveFailed": "Wir konnten die Einstellung nicht speichern. Bitte versuch es erneut."
+    },
+    "reminder": {
+      "title": "Erinnerungen",
+      "label": "Erinnerung zum Monatsabschluss",
+      "help": "Eine Benachrichtigung am 1. um 9:30 Uhr, um den Vormonat abzuschließen. Alles lokal: keine Server, keine Konten.",
+      "denied": "Benachrichtigungen sind für COOPER blockiert. Aktiviere sie in den iOS-Einstellungen."
+    },
+    "appearance": {
+      "title": "Erscheinungsbild"
+    },
+    "money": {
+      "title": "Geld"
+    },
+    "device": {
+      "title": "Gerät"
+    }
+  },
+  "lock": {
+    "title": "COOPER ist gesperrt",
+    "prompt": "COOPER entsperren",
+    "unlock": "Entsperren",
+    "cancel": "Abbrechen",
+    "failed": "Wir konnten deine Identität nicht verifizieren. Bitte versuch es erneut."
+  },
+  "onboarding": {
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "start": "Loslegen",
+    "setupLadder": "Zuerst meine Leiter einrichten",
+    "pills": {
+      "backup": "Backup"
+    },
+    "pages": {
+      "registro": {
+        "title": "Buche jede Bewegung",
+        "body": "Einnahmen, Ausgaben und Ersparnisse in Sekunden. Feste Posten (Gehalt, Miete…) buchen sich jeden Monat von selbst."
+      },
+      "budget": {
+        "title": "Vergleiche mit deinem Budget",
+        "body": "Leg ein Budget je Kategorie fest, und die Übersicht zeigt dir, wie viel du genutzt hast und wo du dich übernimmst."
+      },
+      "ladder": {
+        "title": "Steig deine Spar-Leiter hinauf",
+        "body": "Eine Methode mit fünf Stufen — Startpolster, teure Schulden, Notgroschen, Zukunft und Ziele —, die dir deinen nächsten Schritt zeigt."
+      },
+      "yours": {
+        "title": "Alles deins, immer",
+        "body": "Keine Konten, keine Cloud: Deine Daten leben auf deinem iPhone. Sperre sie mit Face ID und nimm sie per Backup mit."
+      }
+    }
+  },
+  "widget": {
+    "remaining": "Übriges Geld",
+    "income": "Einnahmen",
+    "expense": "Ausgaben",
+    "saving": "Ersparnisse",
+    "budgetUsed": "Budget genutzt",
+    "budgetUsedPercent": "{{percent}} %",
+    "pendingClose": "{{month}} nicht abgeschlossen",
+    "accumulated": "Kumuliert",
+    "expenseShareTitle": "Ausgabenverteilung",
+    "check": {
+      "title": "Monats-Check",
+      "pending_one": "{{count}} offene Zahlung",
+      "pending_other": "{{count}} offene Zahlungen",
+      "overBudget_one": "{{count}} Kategorie über",
+      "overBudget_other": "{{count}} Kategorien über"
+    },
+    "ladder": {
+      "title": "Leiter",
+      "caption": "Stufe {{index}} von {{total}}"
+    },
+    "goals": {
+      "title": "Ziele",
+      "caption": "Zugewiesen {{covered}} von {{target}}",
+      "empty": "Erstelle dein erstes Ziel"
+    }
+  },
+  "converter": {
+    "title": "Währungsrechner",
+    "open": "Währungsrechner öffnen",
+    "close": "Schließen",
+    "amount": {
+      "label": "Betrag",
+      "placeholder": "0"
+    },
+    "from": "Von",
+    "to": "Nach",
+    "swap": "Währungen tauschen",
+    "result": "Ergebnis",
+    "rateAsOf": "Wechselkurs vom {{date}}",
+    "rateLine": "1 {{from}} = {{rate}} {{to}}",
+    "change": {
+      "up": "{{percent}} % gestiegen seit dem Vortag",
+      "down": "{{percent}} % gefallen seit dem Vortag",
+      "flat": "Unverändert seit dem Vortag"
+    },
+    "offlineNote": "Offline: Es wird der zuletzt gespeicherte Kurs verwendet.",
+    "picker": {
+      "title": "Währung wählen"
+    },
+    "manual": {
+      "title": "Noch keine Wechselkurse",
+      "body": "Keine Verbindung, und es wurden noch nie Kurse geladen. Gib von Hand ein, wie viele {{to}} 1 {{from}} wert ist.",
+      "rateLabel": "Kurs {{from}} → {{to}}",
+      "placeholder": "11,13",
+      "save": "Diesen Kurs verwenden",
+      "usingNote": "Kurs von Hand eingegeben am {{date}}.",
+      "invalid": "Gib einen gültigen Kurs ein (z. B. 11,13)."
+    },
+    "currencies": {
+      "EUR": "Euro",
+      "NOK": "Norwegische Krone",
+      "USD": "US-Dollar",
+      "GBP": "Britisches Pfund",
+      "SEK": "Schwedische Krone",
+      "DKK": "Dänische Krone",
+      "CHF": "Schweizer Franken",
+      "AUD": "Australischer Dollar",
+      "BRL": "Brasilianischer Real",
+      "CAD": "Kanadischer Dollar",
+      "CNY": "Chinesischer Yuan",
+      "CZK": "Tschechische Krone",
+      "HKD": "Hongkong-Dollar",
+      "HUF": "Ungarischer Forint",
+      "IDR": "Indonesische Rupiah",
+      "ILS": "Neuer israelischer Schekel",
+      "INR": "Indische Rupie",
+      "ISK": "Isländische Krone",
+      "JPY": "Japanischer Yen",
+      "KRW": "Südkoreanischer Won",
+      "MXN": "Mexikanischer Peso",
+      "MYR": "Malaysischer Ringgit",
+      "NZD": "Neuseeland-Dollar",
+      "PHP": "Philippinischer Peso",
+      "PLN": "Polnischer Zloty",
+      "RON": "Rumänischer Leu",
+      "SGD": "Singapur-Dollar",
+      "THB": "Thailändischer Baht",
+      "TRY": "Türkische Lira",
+      "ZAR": "Südafrikanischer Rand"
+    }
+  },
+  "notifications": {
+    "closeReminder": {
+      "title": "Monatsabschluss",
+      "body": "Der Monat ist vorbei. Prüf den Monats-Check und entscheide, was mit dem Übrigen geschehen soll."
+    }
+  },
+  "pro": {
+    "paywall": {
+      "title": "COOPER Pro",
+      "subtitle": "Schalte ganz COOPER mit einer einzigen Zahlung frei. Kein Abo, keine Werbung.",
+      "benefits": {
+        "ladder": "Die komplette Leiter: Stufen, Schulden, Ziele und Leitfaden",
+        "autoBudget": "Automatische 50/30/20-Budgets",
+        "goals": "Persönliche Sparziele",
+        "analytics": "Tages- und Wochenansichten und kumulierter Saldo",
+        "converter": "Währungsrechner und Zweitwährung",
+        "widgets": "Großes Widget mit deiner Leiter, Zielen und Verteilung"
+      },
+      "buy": "Für {{price}} freischalten",
+      "buyGeneric": "COOPER Pro freischalten",
+      "oneTime": "Einmalkauf für immer.",
+      "restore": "Kauf wiederherstellen",
+      "close": "Schließen",
+      "legal": "Mit dem Kauf akzeptierst du die Nutzungsbedingungen und die Datenschutzrichtlinie.",
+      "errorTitle": "Konnte nicht abgeschlossen werden",
+      "errorBody": "Wir konnten den Kauf nicht verarbeiten. Bitte versuch es gleich noch einmal.",
+      "restoredTitle": "Fertig!",
+      "restoredBody": "COOPER Pro ist aktiv.",
+      "restoreNoneTitle": "Keine Käufe",
+      "restoreNoneBody": "Wir konnten mit dieser Apple-ID keinen früheren Kauf finden.",
+      "redeem": "Code einlösen",
+      "redeemErrorTitle": "Konnte nicht geöffnet werden",
+      "redeemErrorBody": "Wir konnten das Einlösen von Codes nicht öffnen. Bitte versuch es gleich noch einmal.",
+      "active": "COOPER Pro aktiv",
+      "activeBody": "Alles ist freigeschaltet. Du kannst dieses Fenster schließen."
+    },
+    "lock": {
+      "badge": "Pro",
+      "title": "Pro-Funktion",
+      "body": "Schalte diese Funktion mit COOPER Pro frei.",
+      "cta": "COOPER Pro ansehen"
+    },
+    "surfaces": {
+      "ladder": {
+        "title": "Leiter Pro",
+        "debtsTitle": "Schulden",
+        "goalsTitle": "Persönliche Ziele",
+        "editTitle": "Deine Zahlen"
+      },
+      "analytics": {
+        "title": "Erweiterte Analysen"
+      },
+      "goals": {
+        "title": "Sparziel"
+      },
+      "check": {
+        "title": "Monats-Check"
+      }
+    },
+    "settings": {
+      "title": "COOPER Pro",
+      "active": "COOPER Pro aktiv",
+      "activeHint": "Danke für deinen Kauf. Alles ist freigeschaltet.",
+      "upsell": "Pro werden",
+      "restore": "Kauf wiederherstellen",
+      "restoreHint": "Schon gekauft? Hol ihn dir auf dieses Gerät zurück.",
+      "restored": "COOPER Pro wiederhergestellt.",
+      "restoreNone": "Wir konnten keinen früheren Kauf finden.",
+      "restoreError": "Wiederherstellung fehlgeschlagen. Bitte versuch es erneut.",
+      "redeem": "Code einlösen",
+      "redeemHint": "Du hast einen App-Store-Code? Löse ihn hier ein.",
+      "redeemOpened": "Gib den Code im Apple-Fenster ein. COOPER Pro wird automatisch aktiv, sobald Apple ihn bestätigt.",
+      "redeemError": "Das Einlösen von Codes konnte nicht geöffnet werden. Bitte versuch es erneut.",
+      "upsellHint": "Leiter, Auto-Budgets und Ziele."
+    },
+    "invite": {
+      "title": "Mehr mit Pro",
+      "cta": "COOPER Pro ansehen"
+    }
+  }
+}

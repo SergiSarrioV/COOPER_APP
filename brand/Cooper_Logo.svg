@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="1284px" height="2778px" viewBox="0 0 1284 2778" xmlns="http://www.w3.org/2000/svg">
+  <!-- COOPER · Apertura (light) — open ring + spark, warm peach→orange gradient.
+       Mark centered at 608.612,1262.398 so brand/generate.js crops it identically
+       to the previous masters. Reads on cream and glows on black (same gradient). -->
+  <defs>
+    <linearGradient id="coopGrad" x1="430" y1="1010" x2="790" y2="1520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:#ffb37a;stop-opacity:1;"/>
+      <stop offset="1" style="stop-color:#ff5c00;stop-opacity:1;"/>
+    </linearGradient>
+  </defs>
+  <g id="Logo">
+    <path style="fill:none;stroke:url(#coopGrad);stroke-width:67.4;stroke-linecap:round;" d="M747.20,1122.50 A215.6,215.6 0 1 1 470.02,1122.50"/>
+    <path style="fill:url(#coopGrad);fill-opacity:1;stroke:none;" d="M608.612,987.90 L625.41,1028.40 L665.91,1045.20 L625.41,1062.00 L608.612,1102.50 L591.81,1062.00 L551.31,1045.20 L591.81,1028.40 Z"/>
+  </g>
+</svg>

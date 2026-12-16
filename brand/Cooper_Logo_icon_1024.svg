@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="1024px" height="1024px" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- COOPER · Apertura (app-icon composition) — the mark re-laid full-bleed in a
+       1024 square (~8% margins) so the iOS home-screen icon reads big. Used only
+       for icon.png / favicon.png; the phone-space masters drive the other assets. -->
+  <defs>
+    <linearGradient id="coopGradIcon" x1="180" y1="120" x2="840" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:#ffb37a;stop-opacity:1;"/>
+      <stop offset="1" style="stop-color:#ff5c00;stop-opacity:1;"/>
+    </linearGradient>
+  </defs>
+  <g id="Layer_2">
+    <path style="fill:none;stroke:url(#coopGradIcon);stroke-width:105.5;stroke-linecap:round;" d="M729.0,293.0 A337.6,337.6 0 1 1 295.0,293.0"/>
+    <path style="fill:url(#coopGradIcon);fill-opacity:1;stroke:none;" d="M512,82.1 L538.4,145.4 L601.7,171.8 L538.4,198.2 L512,261.5 L485.6,198.2 L422.3,171.8 L485.6,145.4 Z"/>
+  </g>
+</svg>

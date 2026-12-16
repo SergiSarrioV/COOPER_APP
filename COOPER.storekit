@@ -1,0 +1,92 @@
+{
+  "identifier" : "434F4F50-4552-5354-4F52-45000000C001",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "6744000001",
+      "localizations" : [
+        {
+          "description" : "Desbloquea todo COOPER con un único pago: la Escalera completa, presupuestos 50/30/20, objetivos de ahorro, vistas por día y semana, conversor de divisas y el widget grande. Sin suscripción, sin anuncios.",
+          "displayName" : "COOPER Pro",
+          "locale" : "es_ES"
+        },
+        {
+          "description" : "Unlock all of COOPER with a single payment: the full Ladder, 50/30/20 budgets, savings goals, day and week views, currency converter and the large widget. No subscription, no ads.",
+          "displayName" : "COOPER Pro",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.sergisarrio.cooper.pro",
+      "referenceName" : "COOPER Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_askToBuyEnabled" : false,
+    "_billingIssuesEnabled" : false,
+    "_developerTeamID" : "68L3CZB75D",
+    "_billingProblemsEnabled" : false,
+    "_disableDialogs" : false,
+    "_failTransactionsEnabled" : false,
+    "_locale" : "es_ES",
+    "_storefront" : "ESP",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,903 @@
+{
+  "common": {
+    "appName": "COOPER",
+    "tabs": {
+      "dashboard": "Painel",
+      "registro": "Registo",
+      "hierarchy": "Escada",
+      "ajustes": "Definições"
+    },
+    "period": {
+      "day": "Dia",
+      "week": "Semana",
+      "month": "Mês"
+    },
+    "datePicker": {
+      "open": "Escolher data",
+      "close": "Fechar o calendário",
+      "title": "Escolher data",
+      "done": "Concluído"
+    },
+    "a11y": {
+      "monthSelector": "Seletor de mês",
+      "selectMonth": "Ver {{month}}",
+      "periodSelector": "Seletor de período"
+    }
+  },
+  "finance": {
+    "categories": {
+      "salario": "Salário",
+      "negocio": "Negócio",
+      "inversiones": "Investimentos",
+      "otrosIngresos": "Outros rendimentos",
+      "vivienda": "Casa",
+      "alimentacion": "Alimentação",
+      "transporte": "Transporte",
+      "servicios": "Serviços",
+      "ocio": "Lazer",
+      "salud": "Saúde",
+      "educacion": "Educação",
+      "deuda": "Dívida",
+      "otrosGastos": "Outras despesas",
+      "ahorro": "Poupança",
+      "inversionAhorro": "Investimento",
+      "retiroAhorro": "Levantamento de poupança"
+    },
+    "currencies": {
+      "NOK": "Coroa norueguesa",
+      "EUR": "Euro",
+      "USD": "Dólar americano",
+      "GBP": "Libra esterlina",
+      "MXN": "Peso mexicano",
+      "BRL": "Real brasileiro",
+      "PEN": "Sol peruano",
+      "ARS": "Peso argentino",
+      "COP": "Peso colombiano",
+      "CLP": "Peso chileno"
+    }
+  },
+  "hierarchy": {
+    "title": "Escada",
+    "currentLevel": "Nível {{index}} de 5",
+    "empty": {
+      "title": "Começa aqui",
+      "body": "Salário e despesas para ver o nível.",
+      "cta": "Adicionar"
+    },
+    "levels": {
+      "starterCushion": {
+        "name": "Almofada inicial",
+        "description": "Guarda {{amount}} para imprevistos."
+      },
+      "expensiveDebts": {
+        "name": "Dívidas caras",
+        "description": "Liquida dívidas acima de 8 % TAEG."
+      },
+      "emergencyFund": {
+        "name": "Fundo de emergência",
+        "description": "6 meses de despesas essenciais."
+      },
+      "future": {
+        "name": "Futuro",
+        "description": "Contribui todos os meses para investimento ou reforma."
+      },
+      "goals": {
+        "name": "Objetivos",
+        "description": "Poupa para o que te motiva."
+      }
+    },
+    "state": {
+      "completed": "Concluído",
+      "current": "Estás aqui",
+      "locked": "Mais adiante"
+    },
+    "ring": {
+      "percent": "{{percent}} %",
+      "step": "{{index}}/{{total}}"
+    },
+    "progress": {
+      "remaining": "Faltam-te {{amount}}",
+      "remainingCaption": "Falta poupar",
+      "debtRemaining": "Dívida pendente: {{amount}}",
+      "debtRemainingCaption": "Dívida pendente",
+      "target": "Meta: {{amount}}"
+    },
+    "form": {
+      "edit": "Editar",
+      "title": "Os teus dados",
+      "monthlySalary": {
+        "label": "Salário líquido · opcional",
+        "help": "Líquido após impostos. Serve para o objetivo de poupança. Vazio = automático se houver sinal.",
+        "autoRecurring": "Vazio → {{amount}} (salário fixo)",
+        "autoCloses_one": "Vazio → {{amount}} (último fecho)",
+        "autoCloses_other": "Vazio → {{amount}} (mediana · {{count}} fechos)"
+      },
+      "monthlyExpenses": {
+        "label": "Despesas essenciais mensais",
+        "help": "Casa, comida, contas, transporte… Vazio = automático se houver fechos.",
+        "autoCloses_one": "Vazio → {{amount}} (último fecho)",
+        "autoCloses_other": "Vazio → {{amount}} (mediana · {{count}} fechos)"
+      },
+      "savings": {
+        "label": "Poupança de partida · opcional",
+        "help": "O que já tinhas poupado antes do COOPER. Depois conta o Registo."
+      },
+      "investsMonthly": {
+        "label": "Contribuo para o meu futuro",
+        "help": "Automático mede fechos com Investimento. Sim = contribues fora da app; Não = não contribues.",
+        "options": {
+          "auto": "Automático",
+          "yes": "Sim",
+          "no": "Não"
+        },
+        "autoYes_one": "Último fecho: contribues para Investimento.",
+        "autoYes_other": "Contribues para Investimento em {{count}} fechos.",
+        "autoNo_one": "Último fecho: sem contribuição para Investimento.",
+        "autoNo_other": "Nem todos os {{count}} fechos contribuem para Investimento.",
+        "autoUnknown": "Ainda sem fechos para medir."
+      },
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "errors": {
+        "invalidAmount": "Introduz uma quantia válida.",
+        "expensesRequired": "Precisamos das tuas despesas essenciais: ainda não há meses fechados para as calcular.",
+        "saveFailed": "Não conseguimos guardar os teus dados. Tenta novamente.",
+        "expensesPositive": "As despesas essenciais têm de ser maiores do que 0.",
+        "salaryPositive": "O salário tem de ser maior do que 0; deixa o campo vazio se preferires não o indicar.",
+        "salaryPositiveAuto": "O salário tem de ser maior do que 0. Esvazia o campo para usar o valor calculado.",
+        "expensesPositiveAuto": "As despesas essenciais têm de ser maiores do que 0. Esvazia o campo para usar o valor calculado."
+      },
+      "updatedAt": "Atualizado a {{date}}",
+      "includesLedger": "Inclui {{amount}} de poupança do Registo desde {{date}}."
+    },
+    "derived": {
+      "salaryCloses_one": "Salário {{amount}} · último fecho",
+      "salaryCloses_other": "Salário {{amount}} · mediana de {{count}} fechos",
+      "salaryRecurring": "Salário {{amount}} · salário fixo",
+      "salaryRegistered": "Salário {{amount}} · salário deste mês (provisório)",
+      "expensesCloses_one": "Essenciais {{amount}} · último fecho",
+      "expensesCloses_other": "Essenciais {{amount}} · mediana de {{count}} fechos",
+      "investsYes_one": "Futuro: contribues para Investimento (último fecho)",
+      "investsYes_other": "Futuro: contribues para Investimento ({{count}} fechos)",
+      "investsNo_one": "Futuro: sem contribuição para Investimento (último fecho)",
+      "investsNo_other": "Futuro: nem todos os {{count}} fechos contribuem para Investimento",
+      "investsUnknown": "Futuro: ainda sem fechos para medir"
+    },
+    "guide": {
+      "open": "Como funciona a Escada",
+      "title": "Como funciona a Escada",
+      "done": "Concluído",
+      "a11ySection": "Explicar: {{section}}",
+      "intro": "A Escada é o método do COOPER: cinco níveis por ordem, e cada um diz-te o teu próximo passo com o dinheiro. Este guia explica cada ferramenta — volta quando quiseres a partir do «?».",
+      "levels": {
+        "title": "Os 5 níveis",
+        "body": "1 · Almofada inicial — um primeiro alívio para deixares de viver ao dia.\n2 · Dívidas caras — liquida antes de mais as que ultrapassam os 8 % TAEG: nenhuma poupança rende o que essa dívida custa.\n3 · Fundo de emergência — até 6 meses das tuas despesas essenciais, para que um imprevisto não te deite abaixo.\n4 · Futuro — com a base coberta, contribui todos os meses para investimento ou reforma.\n5 · Objetivos — metas pessoais com nome e cifra; o nível que nunca acaba.\n\nO anel mostra o teu progresso e o nível destacado é o teu próximo passo. Os níveis medem-se com o teu mealheiro de poupança líquida: o que pões de lado como Poupança no Registo."
+      },
+      "data": {
+        "title": "Os teus dados e os automáticos",
+        "body": "O formulário é para os TEUS valores; deixar um campo vazio significa «automático»: o Cooper mede-o por ti e declara sempre de onde saiu. A app nunca escreve nos teus campos — um valor escolhido não muda sozinho.\n\n· Salário: vazio usa, por esta ordem, a mediana dos teus fechos com salário, o teu salário fixo ou o salário registado este mês. Dele sai o teu objetivo de poupança (os 20 % da regra 50/30/20).\n· Despesas essenciais: medem-se pelos teus meses fechados; sem fechos terás de as escrever (o fundo de emergência depende delas).\n· Poupança de partida: o que já tinhas antes do COOPER; a partir daí a tua poupança conta-se com o Registo.\n· Contribuo para o meu futuro: em «Automático» mede-se pelos teus últimos fechos."
+      },
+      "debts": {
+        "title": "As tuas dívidas",
+        "body": "Regista cada dívida com o seu pendente e marca como «cara» a que ultrapasse os 8 % TAEG: só essas bloqueiam o nível 2.\n\n· O pendente és tu que o escreves e nunca muda sozinho. Se associares os teus pagamentos a partir do Registo (despesa com categoria Dívida), a dívida mostra-te «Pago desde a tua última atualização» para o pores em dia com o valor à frente.\n· Uma dívida terminada marca-se como liquidada, não se apaga: o teu progresso nunca recua.\n· Se adicionares o pagamento mensal de cada dívida cara, dizemos-te quando ficarás livre de todas."
+      },
+      "goals": {
+        "title": "Os teus objetivos",
+        "body": "As metas repartem o teu mealheiro de poupança em envelopes com nome («Viagem», «Portátil»…). Atribuir dinheiro a uma meta não cria dinheiro novo nem toca no Registo: é uma partição visual do que já tens poupado.\n\n· Partilham o mealheiro com a tua almofada e o teu fundo de emergência; se atribuíres mais do que há, avisamos-te — nada se ajusta sozinho.\n· Com data-objetivo sugerimos-te o ritmo mensal para lá chegar.\n· Ao cumprir uma meta, marca-a como conseguida: liberta a sua parte do mealheiro. Também as vês no Painel, deslizando o cartão do objetivo de poupança."
+      },
+      "close": {
+        "title": "O fecho mensal",
+        "body": "Fechar o mês é o ritual que alimenta a Escada: dos teus meses fechados saem as medianas de salário e de despesas essenciais, a medição das tuas contribuições para o futuro e a passagem do sobrante para a poupança.\n\nFá-lo a partir da Verificação mensal do Painel quando o mês terminar; aí podes ativar um aviso para o dia 1. Até fechares, alguns automáticos usam sinais provisórios (como o salário registado este mês) e dizem-to."
+      }
+    },
+    "sections": {
+      "path": "O caminho completo",
+      "savingsGoal": "Objetivo de poupança",
+      "debts": "As tuas dívidas",
+      "personalGoals": "Os teus objetivos"
+    },
+    "savingsGoal": {
+      "caption": "{{percent}} % do salário · 50/30/20",
+      "noSalary": "Adiciona o salário em «Editar» para ver o objetivo.",
+      "monthly": "Por mês",
+      "quarterly": "Por trimestre",
+      "halfYearly": "Por semestre",
+      "yearly": "Por ano"
+    },
+    "debts": {
+      "pending": "Dívida pendente",
+      "freeBy": "Livre de dívidas caras em {{month}}",
+      "noPayment": "Adiciona o pagamento mensal de cada dívida cara e dizemos-te quando ficarás livre de todas.",
+      "none": "Não tens dívidas registadas. Este nível está superado.",
+      "noneExpensive": "Tens dívidas registadas, mas nenhuma cara: não bloqueiam a tua escada.",
+      "unnamed": "Dívida sem nome",
+      "add": "Adicionar dívida",
+      "editHint": "Toca para editar esta dívida.",
+      "expensiveChip": "Cara",
+      "settledChip": "Liquidada",
+      "paidPercent": "{{percent}} % pago",
+      "rowPayoff": "Liquidas-la em {{month}}",
+      "due": "Vence em {{month}}",
+      "stale_one": "Sem atualizar desde o mês passado",
+      "stale_other": "Sem atualizar há {{count}} meses",
+      "paidSince": "Pago desde a tua última atualização: {{amount}}",
+      "form": {
+        "addTitle": "Nova dívida",
+        "editTitle": "Editar dívida",
+        "name": {
+          "label": "Nome",
+          "placeholder": "Empréstimo do carro, cartão…"
+        },
+        "outstanding": {
+          "label": "Pendente por pagar",
+          "help": "O que te falta devolver hoje."
+        },
+        "original": {
+          "label": "Total original · opcional",
+          "help": "Se o souberes, medimos quanto já pagaste."
+        },
+        "payment": {
+          "label": "Pagamento mensal · opcional",
+          "help": "Prestação mensal. Com ela projetamos quando a liquidas (sem juros)."
+        },
+        "due": {
+          "label": "Prazo · opcional",
+          "placeholder": "6/2030",
+          "help": "Mês em que termina o prazo, se o tiver."
+        },
+        "expensive": {
+          "label": "Dívida cara (>8 % TAN)",
+          "help": "Só as caras bloqueiam o nível 2."
+        },
+        "settle": "Marcar como liquidada",
+        "reopen": "Reativar",
+        "delete": "Eliminar",
+        "deleteTitle": "Eliminar esta dívida?",
+        "deleteBody": "Eliminar é para erros. Se acabaste de a pagar, marca-a como liquidada e conservas o teu progresso.",
+        "errors": {
+          "outstandingRequired": "Indica quanto te falta pagar.",
+          "invalidMonth": "Usa o formato 6/2030."
+        }
+      }
+    },
+    "personalGoals": {
+      "empty": {
+        "title": "Poupa para o que te ilusiona",
+        "body": "Dá nome a uma meta e reparte a poupança em envelopes.",
+        "cta": "Criar a minha primeira meta"
+      },
+      "add": "Adicionar objetivo",
+      "editHint": "Toca para editar este objetivo.",
+      "progressOf": "{{assigned}} de {{target}}",
+      "fundedPercent": "{{percent}} % reservado",
+      "pace": "Para {{month}}: põe de lado ~{{amount}} por mês",
+      "reachedChip": "✓ Conseguido",
+      "markAchieved": "Marcar como cumprida",
+      "achievedTitle": "Cumpridas",
+      "achievedChip": "Cumprida",
+      "unassigned": "Por atribuir: {{amount}}",
+      "overAssigned": "Atribuíste {{amount}} a mais. Nada se ajusta sozinho.",
+      "sharedPool": "Partilham o fundo com colchão e fundo de emergência (ainda incompleto).",
+      "form": {
+        "addTitle": "Nova meta",
+        "editTitle": "Editar meta",
+        "name": {
+          "label": "Nome",
+          "placeholder": "Viagem ao Japão, entrada da casa…"
+        },
+        "target": {
+          "label": "Valor objetivo",
+          "help": "O que queres reunir. Não muda sozinho."
+        },
+        "assigned": {
+          "label": "Já separado · opcional",
+          "help": "Sem atribuir: {{amount}}"
+        },
+        "due": {
+          "label": "Data objetivo · opcional",
+          "placeholder": "6/2027",
+          "help": "Mês em que gostarias de a alcançar; sugere um ritmo."
+        },
+        "overAssignWarning": "Mais do que o sem atribuir. Podes guardar na mesma.",
+        "achieve": "Marcar como cumprida",
+        "reopen": "Reativar",
+        "delete": "Eliminar",
+        "deleteTitle": "Eliminar esta meta?",
+        "deleteBody": "A meta e o seu reparto desaparecem. A tua poupança não muda: apenas deixas de a reservar para isto.",
+        "errors": {
+          "nameRequired": "Dá um nome à tua meta.",
+          "targetRequired": "Indica quanto queres reunir.",
+          "invalidMonth": "Usa o formato 6/2027."
+        }
+      }
+    },
+    "a11y": {
+      "levelProgress": "{{name}}: {{percent}} por cento concluído",
+      "ring": "Escada de {{total}} passos: estás no passo {{index}}, {{name}}",
+      "ringProgress": "Escada de {{total}} passos: estás no passo {{index}}, {{name}}, concluído a {{percent}} %"
+    }
+  },
+  "registro": {
+    "title": "Registo",
+    "add": "Adicionar movimento",
+    "type": {
+      "income": "Rendimento",
+      "expense": "Despesa",
+      "saving": "Poupança"
+    },
+    "status": {
+      "pending": "Pendente",
+      "recurring": "Fixo"
+    },
+    "empty": {
+      "title": "Sem movimentos",
+      "body": "Adiciona o primeiro.",
+      "periodTitle": "Nada neste período",
+      "periodBody": "Muda o filtro ou adiciona um."
+    },
+    "form": {
+      "titleNew": "Novo movimento",
+      "titleEdit": "Editar movimento",
+      "date": {
+        "label": "Data",
+        "help": "Só números; as barras aparecem sozinhas. Ex.: {{example}}"
+      },
+      "category": {
+        "label": "Categoria"
+      },
+      "debt": {
+        "label": "Dívida ligada · opcional",
+        "help": "Opcional. A Escada mostra o pago desde a tua última atualização.",
+        "empty": "Sem dívidas ativas na Escada.",
+        "a11y": "Ligar à dívida {{debt}}"
+      },
+      "concept": {
+        "label": "Conceito",
+        "help": "Breve descrição do movimento.",
+        "placeholder": "Compras da semana…"
+      },
+      "amount": {
+        "label": "Montante"
+      },
+      "paid": {
+        "label": "Pago",
+        "help": "Desliga se ainda estiver pendente; aparece no Check mensal."
+      },
+      "recurring": {
+        "label": "Repetir todos os meses",
+        "help": "Cria-se sozinho cada mês como pendente. Se o valor mudar, edita esse mês.",
+        "startLabel": "Começou em · opcional",
+        "startHelp": "Se já vinha de antes, a data do primeiro pagamento preenche os meses até hoje como pagos.",
+        "forever": "Para sempre",
+        "until": "Até uma data",
+        "endLabel": "Data final",
+        "endHelp": "Último mês incluído.",
+        "manageTitle": "Movimento fixo",
+        "manageBody": "Repete-se todos os meses. Os meses já criados não se tocam.",
+        "stop": "Deixar de repetir a partir deste mês",
+        "errors": {
+          "invalidStart": "Introduz uma data de início válida e anterior à data do movimento (por exemplo, {{example}}).",
+          "invalidEnd": "Introduz uma data final válida e posterior à data do movimento (por exemplo, {{example}})."
+        }
+      },
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "deleteConfirm": "De certeza? Toca outra vez para eliminar",
+      "errors": {
+        "invalidDate": "Introduz uma data válida (por exemplo, {{example}}).",
+        "invalidAmount": "Introduz um montante válido maior do que zero.",
+        "conceptRequired": "Escreve uma descrição.",
+        "categoryRequired": "Escolhe uma categoria.",
+        "saveFailed": "Não conseguimos guardar o movimento. Tenta novamente."
+      }
+    },
+    "a11y": {
+      "edit": "Editar {{concept}}",
+      "overBudget": "{{category}} ultrapassa o seu orçamento este mês"
+    }
+  },
+  "dashboard": {
+    "title": "Painel",
+    "totals": {
+      "income": "Rendimentos",
+      "expense": "Despesas",
+      "balance": "Balanço",
+      "savings": "Poupança",
+      "remaining": "Dinheiro restante",
+      "spent": "Gasto",
+      "accumulated": "Saldo acumulado",
+      "secondaryApprox": "≈ {{amount}}"
+    },
+    "accumulated": {
+      "subtitle": "até {{month}}",
+      "galleryLine": "Acum.: {{amount}}"
+    },
+    "budgetUsed": {
+      "title": "Orçamento usado",
+      "percent": "{{percent}} %",
+      "none": "Sem orçamentos este mês"
+    },
+    "savingsGoal": {
+      "title": "Objetivo mensal de poupança",
+      "percent": "{{percent}} %",
+      "detail": "{{achieved}} de {{goal}}",
+      "caption": "Conta a poupança registada este mês; os levantamentos subtraem.",
+      "reached": "Objetivo cumprido",
+      "noSalary": "Adiciona o teu salário líquido na Escada e aqui verás quanto te falta para o teu objetivo mensal de poupança.",
+      "derivedCloses": "Salário: mediana dos teus fechos com salário.",
+      "derivedRecurring": "Salário: o teu salário fixo.",
+      "derivedRegistered": "Salário: o teu salário registado em {{month}}."
+    },
+    "sections": {
+      "budgetVsReal": "Orçamento vs. real",
+      "incomeByCategory": "Rendimentos por categoria",
+      "savingsByCategory": "Poupança por categoria",
+      "expenseShare": "Distribuição das despesas",
+      "monthlySummary": "Resumo mensal",
+      "monthlyCheck": "Verificação mensal",
+      "fixedExpenses": "Despesas fixas",
+      "variableExpenses": "Despesas variáveis",
+      "expenseByCategory": "Despesas por categoria",
+      "charts": "Gráficos"
+    },
+    "check": {
+      "pending_one": "{{count}} movimento pendente de pagamento ({{amount}})",
+      "pending_other": "{{count}} movimentos pendentes de pagamento ({{amount}})",
+      "pendingNone": "Sem movimentos pendentes de pagamento",
+      "overBudget_one": "{{count}} categoria acima do orçamento",
+      "overBudget_other": "{{count}} categorias acima do orçamento",
+      "overBudgetNone": "Todas as categorias dentro do orçamento",
+      "closedOn": "Mês fechado a {{date}}",
+      "closedSaved": "Puseste de lado {{amount}} como poupança ao fechar",
+      "leftoverPrompt": "Sobraram-te {{amount}} este mês. Pões de lado como poupança?",
+      "amountLabel": "Montante a pôr de lado",
+      "amountError": "Introduz um montante válido",
+      "setAsideAndClose": "Pôr de lado e fechar",
+      "closeWithout": "Fechar sem pôr de lado",
+      "closeMonth": "Fechar o mês",
+      "noLeftover": "Este mês não sobrou dinheiro.",
+      "negativeHint": "Se recorreste às poupanças para o cobrir, regista-o como «Levantamento de poupança» no Registo.",
+      "closeConcept": "Fecho de {{month}}",
+      "reminderPrompt": "Queres que te avise no dia 1 quando puderes fechar o mês seguinte?",
+      "reminderCta": "Avisa-me no dia 1",
+      "reminderDenied": "Os avisos estão bloqueados para o COOPER. Ativa-os nas Definições do iOS.",
+      "staleDebts_one": "{{count}} dívida sem atualizar este mês: revê-a na Escada.",
+      "staleDebts_other": "{{count}} dívidas sem atualizar este mês: revê-as na Escada."
+    },
+    "budget": {
+      "planned": "Orç.: {{amount}}",
+      "none": "Sem orçamento",
+      "over": "+{{amount}}",
+      "under": "{{amount}} de margem",
+      "exact": "Exatamente no orçamento",
+      "editTitle": "Orçamento de {{category}}",
+      "help": "Deixa-o vazio ou a zero para retirar o orçamento.",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "errors": {
+        "invalidAmount": "Introduz um montante válido.",
+        "saveFailed": "Não conseguimos guardar o orçamento. Tenta novamente."
+      }
+    },
+    "goalsCard": {
+      "title": "Objetivos pessoais",
+      "percent": "{{percent}} %",
+      "detail": "Atribuído {{covered}} de {{target}}",
+      "empty": "Cria metas pessoais na Escada e aqui verás o seu progresso.",
+      "more_one": "+{{count}} meta a mais",
+      "more_other": "+{{count}} metas a mais",
+      "a11yGoal": "{{goal}}: {{percent}} por cento"
+    },
+    "savingsPager": {
+      "pin": "Fixar como principal",
+      "pinned": "Principal",
+      "a11yPin": "Fixar este cartão como principal",
+      "a11yPinned": "Este cartão é o principal",
+      "a11yPage": "Cartão {{current}} de {{total}}. Desliza para mudar."
+    },
+    "autoBudget": {
+      "badge": "Auto",
+      "configure": "Auto",
+      "title": "Orçamentos automáticos",
+      "intro": "O Cooper reparte o teu salário com a regra 50/30/20: 50 % para necessidades e 30 % para desejos, conforme o que gastaste nos últimos 3 meses. Os 20 % restantes são o teu objetivo de poupança. Se receberes um valor diferente no próximo mês, os orçamentos remodelam-se sozinhos; editar um à mão torna-o manual nesse mês.",
+      "needsSection": "Necessidades · 50 %",
+      "wantsSection": "Desejos · 30 %",
+      "salaryRegistered": "Com o teu salário de {{month}}: {{amount}}",
+      "salaryFallback": "Com o teu salário estimado: {{amount}} (até registares o salário do mês)",
+      "salaryNone": "Regista o teu salário no Registo (ou o teu salário na Escada) para que o Cooper possa calcular orçamentos.",
+      "cooperAmount": "Cooper: {{amount}}",
+      "manualOverride": "Manual este mês: o teu valor manda.",
+      "exhaustedNeeds": "Os teus orçamentos manuais já usam todos os 50 % de necessidades; o Cooper não tem margem para repartir aí.",
+      "exhaustedWants": "Os teus orçamentos manuais já usam todos os 30 % de desejos; o Cooper não tem margem para repartir aí.",
+      "done": "Concluído",
+      "a11y": {
+        "open": "Configurar orçamentos automáticos",
+        "toggle": "Orçamento automático de {{category}}"
+      }
+    },
+    "charts": {
+      "monthlyTitle": "Rendimentos vs. despesas",
+      "waterfallTitle": "Evolução do saldo",
+      "others": "Resto",
+      "a11y": {
+        "monthGroup": "{{month}}: rendimentos {{income}}, despesas {{expense}}",
+        "waterfallStep": "{{label}}: {{amount}}",
+        "expenseShare": "{{category}}: {{percent}} por cento das despesas"
+      }
+    },
+    "empty": {
+      "title": "Ainda nada para mostrar",
+      "body": "Quando registares movimentos deste mês verás aqui os teus números.",
+      "periodTitle": "Sem movimentos",
+      "periodBody": "Não há movimentos neste período."
+    },
+    "a11y": {
+      "editBudget": "Editar orçamento de {{category}}",
+      "monthCard": "Ver o resumo de {{month}}"
+    },
+    "pendingClose": {
+      "title": "{{month}} continua por fechar",
+      "body": "Revê a Verificação mensal e decide o que fazer com o que sobrou."
+    },
+    "analysis": {
+      "expand": "Mostrar análise",
+      "collapse": "Ocultar análise"
+    },
+    "layout": {
+      "title": "Personalizar Painel",
+      "open": "Personalizar o Painel",
+      "done": "Pronto",
+      "intro": "Escolhe o que ver e em que ordem. Arrasta as linhas; o dinheiro restante fica sempre no topo.",
+      "remainingLocked": "Sempre visível",
+      "reset": "Repor ordem",
+      "sections": {
+        "remaining": "Dinheiro restante",
+        "totals": "Rendimentos, despesas e orçamento",
+        "accumulated": "Saldo acumulado",
+        "monthGallery": "Resumo mensal",
+        "savingsGoals": "Objetivo de poupança",
+        "budgetVsReal": "Orçamento vs. real",
+        "expenseShare": "Repartição de despesas",
+        "incomeByCategory": "Rendimentos por categoria",
+        "savingsByCategory": "Poupança por categoria",
+        "monthlyCheck": "Verificação mensal",
+        "charts": "Gráficos"
+      },
+      "a11y": {
+        "toggle": "Mostrar ou ocultar {{section}}",
+        "drag": "Arrastar {{section}}",
+        "dragHint": "Mantém premido e arrasta para mudar a ordem"
+      }
+    }
+  },
+  "ajustes": {
+    "title": "Definições",
+    "theme": {
+      "title": "Tema",
+      "options": {
+        "dark": "Escuro",
+        "light": "Claro",
+        "system": "Sistema"
+      }
+    },
+    "language": {
+      "title": "Idioma",
+      "options": {
+        "es": "Español",
+        "en": "English",
+        "de": "Deutsch",
+        "it": "Italiano",
+        "no": "Norsk",
+        "pt": "Português",
+        "system": "Sistema"
+      }
+    },
+    "currency": {
+      "title": "Moeda",
+      "example": "Exemplo: {{amount}}",
+      "warning": "Mudar a moeda não converte os importes guardados."
+    },
+    "secondary": {
+      "title": "Moeda secundária",
+      "none": "Nenhuma",
+      "pickerLabel": "Moeda",
+      "help": "Mostra por baixo do Dinheiro restante o seu equivalente aproximado (≈) noutra moeda, com a taxa de referência diária do BCE. Apenas informativo: os teus movimentos continuam em {{currency}}.",
+      "unsupported": "A tua moeda principal ({{currency}}) não tem taxa de referência do BCE, por isso o equivalente não pode ser mostrado.",
+      "openConverter": "Abrir conversor"
+    },
+    "security": {
+      "title": "Segurança",
+      "biometric": {
+        "label": "Bloquear com {{method}}",
+        "description": "Pede {{method}} (ou o código do dispositivo) ao abrir a app ou ao voltar a ela.",
+        "unenrolled": "Não tens {{method}} configurado; será usado o código do dispositivo. Podes ativá-lo nas Definições do iOS.",
+        "unavailable": "Este dispositivo não tem Face ID nem Touch ID."
+      }
+    },
+    "data": {
+      "title": "Dados",
+      "exportBackup": {
+        "title": "Exportar cópia de segurança",
+        "description": "Guarda todos os teus dados (movimentos, orçamentos, definições e escada) num ficheiro para os restaurares noutro dispositivo.",
+        "last": "Última cópia: {{date}}",
+        "never": "Ainda não fizeste nenhuma cópia."
+      },
+      "exportCsv": {
+        "title": "Exportar movimentos (CSV)",
+        "description": "O Registo num ficheiro para folhas de cálculo (Excel, Numbers)."
+      },
+      "restore": {
+        "title": "Restaurar cópia de segurança",
+        "description": "Substitui os dados da app pelos de um ficheiro de cópia.",
+        "previewTitle": "Cópia pronta para restaurar",
+        "movements": "Movimentos: {{count}}",
+        "details": "Orçamentos: {{budgets}} · Fixos: {{recurring}}",
+        "exportedAt": "Cópia criada a {{date}}",
+        "warning": "Restaurar substituirá TODOS os dados atuais da app. Esta ação não pode ser desfeita.",
+        "confirm": "Restaurar",
+        "cancel": "Cancelar",
+        "done": "Cópia restaurada com sucesso."
+      },
+      "csv": {
+        "date": "Data",
+        "type": "Tipo",
+        "category": "Categoria",
+        "concept": "Descrição",
+        "amount": "Montante",
+        "status": "Estado",
+        "paid": "Pago",
+        "pending": "Pendente"
+      },
+      "errors": {
+        "exportFailed": "Não conseguimos criar o ficheiro. Tenta novamente.",
+        "restoreFailed": "Não conseguimos concluir a restauração. Tenta novamente.",
+        "unsupportedVersion": "Esta cópia é de uma versão mais recente do COOPER. Atualiza a app para a restaurar.",
+        "invalidFile": "O ficheiro não é uma cópia de segurança válida do COOPER."
+      }
+    },
+    "reset": {
+      "title": "Apagar dados",
+      "action": "Apagar todos os dados",
+      "description": "Elimina os teus movimentos, orçamentos, fixos, poupanças, dívidas e metas para começar do zero. As tuas definições (moeda, idioma, tema) conservam-se.",
+      "hint": "Faz uma cópia de segurança antes se os quiseres conservar.",
+      "confirmTitle": "Apagar todos os dados?",
+      "warning": "Serão apagados TODOS os teus movimentos, orçamentos, fixos, poupanças, dívidas e metas. Esta ação não pode ser desfeita.",
+      "confirm": "Apagar tudo",
+      "cancel": "Cancelar",
+      "done": "Dados apagados. Começas do zero.",
+      "error": "Não conseguimos apagar os dados. Tenta novamente."
+    },
+    "help": {
+      "title": "Ajuda",
+      "intro": {
+        "title": "Ver introdução",
+        "description": "Volta a ver os quatro ecrãs de boas-vindas com o método do COOPER."
+      }
+    },
+    "errors": {
+      "saveFailed": "Não conseguimos guardar a definição. Tenta novamente."
+    },
+    "reminder": {
+      "title": "Avisos",
+      "label": "Aviso de fecho de mês",
+      "help": "Uma notificação no dia 1 às 9:30 para fechar o mês anterior. Tudo local: sem servidores nem contas.",
+      "denied": "Os avisos estão bloqueados para o COOPER. Ativa-os nas Definições do iOS."
+    },
+    "appearance": {
+      "title": "Aspeto"
+    },
+    "money": {
+      "title": "Dinheiro"
+    },
+    "device": {
+      "title": "Dispositivo"
+    }
+  },
+  "lock": {
+    "title": "O COOPER está bloqueado",
+    "prompt": "Desbloqueia o COOPER",
+    "unlock": "Desbloquear",
+    "cancel": "Cancelar",
+    "failed": "Não conseguimos verificar a tua identidade. Tenta novamente."
+  },
+  "onboarding": {
+    "skip": "Saltar",
+    "next": "Seguinte",
+    "start": "Começar",
+    "setupLadder": "Configurar a minha escada primeiro",
+    "pills": {
+      "backup": "Cópia de segurança"
+    },
+    "pages": {
+      "registro": {
+        "title": "Aponta cada movimento",
+        "body": "Rendimentos, despesas e poupanças em segundos. Os fixos (salário, renda…) apontam-se sozinhos todos os meses."
+      },
+      "budget": {
+        "title": "Compara com o teu orçamento",
+        "body": "Põe um orçamento por categoria e o Painel mostra-te quanto já usaste e onde te estás a passar."
+      },
+      "ladder": {
+        "title": "Sobe a tua escada de poupança",
+        "body": "Um método de cinco níveis — almofada inicial, dívidas caras, fundo de emergência, futuro e metas — que te diz qual é o teu próximo passo."
+      },
+      "yours": {
+        "title": "Tudo teu, sempre",
+        "body": "Sem contas nem nuvem: os teus dados vivem no teu iPhone. Bloqueia-os com Face ID e leva-os contigo numa cópia de segurança."
+      }
+    }
+  },
+  "widget": {
+    "remaining": "Dinheiro restante",
+    "income": "Rendimentos",
+    "expense": "Despesas",
+    "saving": "Poupança",
+    "budgetUsed": "Orçamento usado",
+    "budgetUsedPercent": "{{percent}} %",
+    "pendingClose": "{{month}} por fechar",
+    "accumulated": "Acumulado",
+    "expenseShareTitle": "Distribuição das despesas",
+    "check": {
+      "title": "Verificação do mês",
+      "pending_one": "{{count}} pagamento pendente",
+      "pending_other": "{{count}} pagamentos pendentes",
+      "overBudget_one": "{{count}} categoria ultrapassada",
+      "overBudget_other": "{{count}} categorias ultrapassadas"
+    },
+    "ladder": {
+      "title": "Escada",
+      "caption": "Nível {{index}} de {{total}}"
+    },
+    "goals": {
+      "title": "Objetivos",
+      "caption": "Atribuído {{covered}} de {{target}}",
+      "empty": "Cria a tua primeira meta"
+    }
+  },
+  "converter": {
+    "title": "Conversor de divisas",
+    "open": "Abrir o conversor de divisas",
+    "close": "Fechar",
+    "amount": {
+      "label": "Montante",
+      "placeholder": "0"
+    },
+    "from": "De",
+    "to": "Para",
+    "swap": "Trocar moedas",
+    "result": "Resultado",
+    "rateAsOf": "Taxa de câmbio de {{date}}",
+    "rateLine": "1 {{from}} = {{rate}} {{to}}",
+    "change": {
+      "up": "Subiu {{percent}} % desde o dia anterior",
+      "down": "Desceu {{percent}} % desde o dia anterior",
+      "flat": "Sem alterações desde o dia anterior"
+    },
+    "offlineNote": "Sem ligação: usa-se a última taxa guardada.",
+    "picker": {
+      "title": "Escolhe a moeda"
+    },
+    "manual": {
+      "title": "Ainda não há taxas de câmbio",
+      "body": "Não há ligação e nunca se descarregaram taxas. Introduz à mão quantos {{to}} vale 1 {{from}}.",
+      "rateLabel": "Taxa {{from}} → {{to}}",
+      "placeholder": "11,13",
+      "save": "Usar esta taxa",
+      "usingNote": "Taxa introduzida à mão a {{date}}.",
+      "invalid": "Introduz uma taxa válida (p. ex. 11,13)."
+    },
+    "currencies": {
+      "EUR": "Euro",
+      "NOK": "Coroa norueguesa",
+      "USD": "Dólar americano",
+      "GBP": "Libra esterlina",
+      "SEK": "Coroa sueca",
+      "DKK": "Coroa dinamarquesa",
+      "CHF": "Franco suíço",
+      "AUD": "Dólar australiano",
+      "BRL": "Real brasileiro",
+      "CAD": "Dólar canadiano",
+      "CNY": "Yuan chinês",
+      "CZK": "Coroa checa",
+      "HKD": "Dólar de Hong Kong",
+      "HUF": "Florim húngaro",
+      "IDR": "Rupia indonésia",
+      "ILS": "Novo shekel israelita",
+      "INR": "Rupia indiana",
+      "ISK": "Coroa islandesa",
+      "JPY": "Iene japonês",
+      "KRW": "Won sul-coreano",
+      "MXN": "Peso mexicano",
+      "MYR": "Ringgit malaio",
+      "NZD": "Dólar neozelandês",
+      "PHP": "Peso filipino",
+      "PLN": "Zloti polaco",
+      "RON": "Leu romeno",
+      "SGD": "Dólar de Singapura",
+      "THB": "Baht tailandês",
+      "TRY": "Lira turca",
+      "ZAR": "Rand sul-africano"
+    }
+  },
+  "notifications": {
+    "closeReminder": {
+      "title": "Fecho de mês",
+      "body": "O mês terminou. Revê a Verificação mensal e decide o que fazer com o que sobrou."
+    }
+  },
+  "pro": {
+    "paywall": {
+      "title": "COOPER Pro",
+      "subtitle": "Desbloqueia todo o COOPER com um único pagamento. Sem subscrição, sem anúncios.",
+      "benefits": {
+        "ladder": "A Escada completa: níveis, dívidas, metas e guia",
+        "autoBudget": "Orçamentos automáticos 50/30/20",
+        "goals": "Objetivos de poupança pessoais",
+        "analytics": "Vistas por dia e semana e saldo acumulado",
+        "converter": "Conversor de divisas e moeda secundária",
+        "widgets": "Widget grande com a tua Escada, metas e distribuição"
+      },
+      "buy": "Desbloquear por {{price}}",
+      "buyGeneric": "Desbloquear o COOPER Pro",
+      "oneTime": "Pagamento único para sempre.",
+      "restore": "Restaurar compra",
+      "close": "Fechar",
+      "legal": "Ao comprar aceitas os Termos de utilização e a Política de privacidade.",
+      "errorTitle": "Não foi possível concluir",
+      "errorBody": "Não conseguimos processar a compra. Tenta novamente daqui a um momento.",
+      "restoredTitle": "Pronto!",
+      "restoredBody": "O COOPER Pro está ativo.",
+      "restoreNoneTitle": "Sem compras",
+      "restoreNoneBody": "Não encontrámos nenhuma compra anterior com este ID Apple.",
+      "redeem": "Resgatar código",
+      "redeemErrorTitle": "Não foi possível abrir",
+      "redeemErrorBody": "Não conseguimos abrir o resgate de códigos. Tenta novamente daqui a um momento.",
+      "active": "COOPER Pro ativo",
+      "activeBody": "Está tudo desbloqueado. Podes fechar esta janela."
+    },
+    "lock": {
+      "badge": "Pro",
+      "title": "Função Pro",
+      "body": "Desbloqueia esta função com o COOPER Pro.",
+      "cta": "Ver o COOPER Pro"
+    },
+    "surfaces": {
+      "ladder": {
+        "title": "Escada Pro",
+        "debtsTitle": "Dívidas",
+        "goalsTitle": "Metas pessoais",
+        "editTitle": "Os teus dados"
+      },
+      "analytics": {
+        "title": "Análise avançada"
+      },
+      "goals": {
+        "title": "Objetivo de poupança"
+      },
+      "check": {
+        "title": "Verificação mensal"
+      }
+    },
+    "settings": {
+      "title": "COOPER Pro",
+      "active": "COOPER Pro ativo",
+      "activeHint": "Obrigado pela tua compra. Está tudo desbloqueado.",
+      "upsell": "Passar a Pro",
+      "restore": "Restaurar compra",
+      "restoreHint": "Já a compraste? Recupera-a neste dispositivo.",
+      "restored": "COOPER Pro restaurado.",
+      "restoreNone": "Não encontrámos nenhuma compra anterior.",
+      "restoreError": "Não foi possível restaurar. Tenta novamente.",
+      "redeem": "Resgatar código",
+      "redeemHint": "Tens um código da App Store? Resgata-o aqui.",
+      "redeemOpened": "Introduz o código na janela da Apple. O COOPER Pro ativa-se sozinho assim que a Apple o confirmar.",
+      "redeemError": "Não foi possível abrir o resgate de códigos. Tenta novamente.",
+      "upsellHint": "Escada, orçamentos auto e metas."
+    },
+    "invite": {
+      "title": "Mais com Pro",
+      "cta": "Ver COOPER Pro"
+    }
+  }
+}
