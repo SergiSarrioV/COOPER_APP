@@ -1,6 +1,6 @@
 # COOPER — Architecture & Scaffolding Hierarchy
 
-COOPER is a paid, offline-first mobile app (Expo SDK 57, expo-router, TypeScript strict) that guides users through a savings-hierarchy methodology. iOS/App Store is the primary target; Android may follow. No backend: all user data lives on-device.
+COOPER is a free, offline-first mobile app with a one-time Pro purchase (Expo SDK 57, expo-router, TypeScript strict) that guides users through a savings-hierarchy methodology. iOS/App Store is the primary target; Android may follow. No backend: all user data lives on-device.
 
 This document is the source of truth for project structure. Every new file must fit one of the layers below, and every generator, skill, and agent must respect it.
 
@@ -40,7 +40,7 @@ Additional rules:
 - **Features expose a public API** via `src/features/<name>/index.ts`. Nothing outside a feature imports its internals directly.
 - **`src/core/` is pure TypeScript.** The savings-methodology engine lives here so it can be unit-tested with no React involved.
 - **Money is integer cents** (`amountCents: number`). Never floats, never string arithmetic. Formatting to €/$ happens at the UI edge via `src/utils/`.
-- **Every user-facing string is an i18n key.** `src/i18n/locales/es.json` and `en.json` must always have identical key trees (parity is enforced by the `i18n-sync` skill). Keys are namespaced by feature: `hierarchy.title`.
+- **Every user-facing string is an i18n key.** The six files in `src/i18n/locales/` (`es`, `en`, `de`, `it`, `no`, `pt`) must always have identical key trees (parity is enforced by the `i18n-sync` skill). Keys are namespaced by feature: `hierarchy.title`.
 - **Dark mode is not optional.** All colors come from theme tokens (`@/constants/theme` via `useTheme`), never hardcoded hex in components.
 
 ## Directory map
@@ -64,7 +64,8 @@ src/
   i18n/
     locales/
       es.json               # Spanish (source language)
-      en.json               # English (must mirror es.json keys)
+      en.json               # English
+      de.json, it.json, no.json, pt.json   # all mirror es.json keys
   utils/                    # pure shared helpers (formatting, dates)
 ```
 
@@ -88,7 +89,7 @@ npm run scaffold -- component <kebab-name> --ui       # primitive in src/compone
 npm run scaffold -- component <kebab-name> --feature <feature>   # private to a feature
 ```
 
-The generator (`scripts/scaffold.mjs`) creates files that already compile, adds the feature's i18n namespace to **both** locale files, and prints the route snippet to wire the screen into `src/app/`.
+The generator (`scripts/scaffold.mjs`) creates files that already compile, adds the feature's i18n namespace to the Spanish and English locale files (add it to the other four by hand), and prints the route snippet to wire the screen into `src/app/`.
 
 ## Quality gates
 
