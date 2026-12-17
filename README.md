@@ -1,80 +1,142 @@
 # COOPER
 
-**App de finanzas personales para iOS, hecha con Expo y React Native.** Registras ingresos y gastos, los comparas con tu presupuesto mensual y la app te guía, paso a paso, por una jerarquía de ahorro: fondo de emergencia, deudas, objetivos.
-
 [![CI](https://github.com/SergiSarrioV/COOPER_APP/actions/workflows/ci.yml/badge.svg)](https://github.com/SergiSarrioV/COOPER_APP/actions/workflows/ci.yml)
-[![App Store](https://img.shields.io/badge/App_Store-Descargar-black?logo=apple)](https://apps.apple.com/app/id6794945091)
+[![App Store](https://img.shields.io/badge/App_Store-Download-black?logo=apple)](https://apps.apple.com/app/id6794945091)
 
-> Publicada en App Store (v1.2.0). Freemium: la app es gratuita y la capa de guía se desbloquea con una compra única, COOPER Pro.
+A personal finance app for iOS that shows you what to do next with your money. You log income and spending, compare them with your monthly budget, and follow a five-step savings ladder.
 
-## Qué incluye
+COOPER is [live on the App Store](https://apps.apple.com/app/id6794945091). I designed, built and published it on my own. It has no backend, no account and no subscription: all your financial data stays on your phone.
 
-- **Registro** de movimientos con categorías, recurrentes y entrada rápida.
-- **Dashboard** interactivo: presupuesto frente a real, gráficas, acumulados y cierre de mes.
-- **Jerarquía de ahorro**: un motor que calcula cuál es tu siguiente paso financiero.
-- **Deudas y objetivos** con su propio motor de cálculo.
-- **Conversor de divisas** con tipos de cambio en caché, sin enviar datos personales.
-- **Widget de iOS** y accesos rápidos.
-- **Face ID** para bloquear la app, copia de seguridad y exportación a CSV.
-- **6 idiomas** (español, inglés, alemán, italiano, noruego y portugués) y modo oscuro.
-- **Compra in-app** con StoreKit 2 verificada en el dispositivo.
+**Stack:** React Native · Expo · TypeScript · SQLite · StoreKit 2 · Swift (widgets and Siri) · Vitest · Jest
 
-Es *offline-first*: no hay backend y todos los datos se quedan en el teléfono (SQLite).
+**Website:** [cooper-app.com](https://cooper-app.com)
 
-## Stack
+## Features
 
-| Área | Tecnología |
-|---|---|
-| App | Expo SDK 57, React Native, expo-router, TypeScript estricto |
-| Datos | expo-sqlite, repositorios por dominio |
-| Pagos | expo-iap (StoreKit 2) |
-| i18n | i18next + react-i18next |
-| iOS nativo | Widget con `@bacons/apple-targets`, plugin de config propio |
-| Calidad | Vitest (lógica de dominio), Jest + Testing Library (componentes), ESLint, CI en GitHub Actions |
-| Web | Landing en Next.js (`landing/`) |
+- **Log:** income and spending by category, with recurring movements and quick entry.
+- **Dashboard:** budget against real spending, charts, and a monthly close.
+- **Savings ladder:** calculates which of the five levels you are on and how much is left to finish it.
+- **Debts and goals:** progress for each one, connected to the ladder.
+- **Currency converter:** 30 currencies with daily European Central Bank rates. It works offline with the last saved rates.
+- **iOS integration:** home-screen and lock-screen widgets, and quick entry from Siri, Shortcuts and Control Center.
+- **Privacy:** Face ID lock, with no account and no personal data sent anywhere.
+- **Your data is yours:** full backup and CSV export.
+- **6 languages:** Spanish, English, German, Italian, Norwegian and Portuguese, in light and dark mode.
 
-## Arquitectura
+### The savings ladder
 
-El código está organizado en capas con dependencias que solo van hacia abajo:
+| Level | Goal |
+| --- | --- |
+| 1. Starter cushion | Save a first amount for surprises (€1,000, or the equivalent in your currency) |
+| 2. Expensive debts | Pay off debts above 8% APR |
+| 3. Emergency fund | Cover 6 months of essential expenses |
+| 4. Future | Invest or save for retirement every month |
+| 5. Goals | Save for what matters to you |
 
+### Free and Pro
+
+The app is free to use. **COOPER Pro** is a single payment that unlocks the full ladder, automatic budgets, goals, extra analytics, the converter and the larger widgets.
+
+## Architecture
+
+The code is organised in layers, and imports only go down:
+
+```mermaid
+flowchart TD
+    App["src/app<br/>Routes (expo-router)"]
+    Features["src/features<br/>One folder per feature"]
+    Components["src/components<br/>Shared design system"]
+    Data["src/data<br/>Storage, purchases and exchange rates"]
+    Core["src/core<br/>Finance logic in pure TypeScript"]
+    Native["targets/widget<br/>Swift widgets and App Intent"]
+
+    App --> Features
+    Features --> Components
+    Features --> Data
+    Features --> Core
+    Data --> Core
+    Data <-- "App Group" --> Native
 ```
-src/app/         rutas de expo-router (finas: solo reexportan pantallas)
-src/features/    slices verticales: registro, dashboard, jerarquía, ajustes, paywall…
-src/components/  design system compartido (componentes temáticos)
-src/data/        persistencia: repositorios y adaptadores de almacenamiento
-src/core/        lógica de dominio en TypeScript puro, sin React
-```
 
-Algunas reglas que se cumplen en todo el proyecto:
+- **Features never import each other.** Each one has a public `index.ts`, so it can change without breaking the rest.
+- **`src/core` knows nothing about React or Expo.** The finance rules can be tested in milliseconds, without a simulator.
+- **Storage is behind repositories.** Data is checked every time it is read, so a damaged value never crashes the app.
 
-- **El dinero son céntimos enteros**: nunca se usan floats para importes.
-- **`src/core/` es TypeScript puro** y está cubierto por tests unitarios junto a cada módulo.
-- **Ningún texto está escrito a mano en la UI**: todo pasa por claves de i18n.
-- **Los colores salen de tokens del tema**, así que todo funciona en claro y oscuro.
+The full rules are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-El detalle está en [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+## Design decisions
 
-## Calidad
+- **Money is always stored as whole cents.** Decimal numbers cause rounding errors, so amounts are never stored as floats. Conversions are rounded only once, at the end.
+- **No backend.** For a finance app, the safest server is the one that does not exist. It also means no running costs, which makes a single payment possible.
+- **Purchases are verified on the device.** If the App Store cannot be reached, the app keeps the last known status. A paying user never loses Pro because they are offline.
+- **Quick entries are safe to repeat.** Siri and Control Center write to a queue shared with the app. If the app closes halfway through an import, it can run again without creating duplicates.
+- **The app does not invent numbers.** If there is not enough data to measure a level, it says so instead of showing a false percentage.
 
-Más de 500 tests entre la lógica de dominio y los componentes. Cada push pasa por CI:
+## Tests and quality
+
+The project has **524 automated tests**:
+
+| Suite | Tests | What it covers |
+| --- | --- | --- |
+| Vitest | 331 | Finance engine, savings ladder, debts, goals, currency, backups and helpers |
+| Jest + Testing Library | 193 | Components and screens |
 
 ```bash
-npm run qa   # typecheck + lint + vitest + jest
+npm run qa   # type check + lint + all tests
 ```
 
-## Arrancar en local
+GitHub Actions runs the same command for every pull request and every push to `main`. All 6 languages share the same 613 text keys, so no translation is missing.
+
+## Run it locally
+
+You need Node.js 22 and, for the iOS app, a Mac with Xcode.
 
 ```bash
+git clone https://github.com/SergiSarrioV/COOPER_APP.git
+cd COOPER_APP
 npm install
-npx expo start
+npm run qa          # check that everything works
+npx expo run:ios    # build and open the app in the iOS simulator
 ```
 
-Para probar la compra in-app en el simulador de iOS, el proyecto incluye una configuración local de StoreKit (`COOPER.storekit`).
+The app uses native modules, such as widgets and StoreKit, so it needs a development build instead of Expo Go. [`COOPER.storekit`](COOPER.storekit) lets you test the Pro purchase in the simulator when you run the app from Xcode.
 
-## Autor
+## Project structure
 
-Sergi Sarrió · [Portfolio](https://github.com/SergiSarrioV/sergi-sarrio-portfolio)
+```text
+src/
+├── app/          Routes
+├── features/     Log, dashboard, ladder, converter, settings, onboarding and paywall
+├── components/   Shared design system
+├── core/         Finance logic in pure TypeScript
+├── data/         Storage, purchases, exchange rates and widget bridge
+├── hooks/        Shared hooks
+├── i18n/         Translations
+└── utils/        Dates and money formatting
+targets/widget/   Widgets and quick entry in Swift
+landing/          Website, built with Next.js
+scripts/          Code generator for new features and screens
+docs/             Architecture guide
+```
 
-## Licencia
+Some folders have Spanish names: `registro` is the log and `ajustes` is settings.
 
-Código publicado para que se pueda consultar. Todos los derechos reservados: ver [LICENSE](LICENSE).
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| App | Expo SDK 57, React Native 0.86, React 19, expo-router, TypeScript in strict mode |
+| Storage | expo-sqlite (key-value store) |
+| Purchases | expo-iap with StoreKit 2 |
+| Native iOS | Swift, WidgetKit and App Intents |
+| Translations | i18next |
+| Quality | Vitest, Jest, Testing Library, ESLint and GitHub Actions |
+| Website | Next.js and Tailwind CSS |
+
+## Author
+
+**Sergi Sarrió Vila**, full-stack developer and UI/UX designer · [Portfolio](https://sergi-sarrio-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/sergisarrioweb)
+
+## License
+
+© 2026 Sergi Sarrió. All rights reserved. The code is public so that you can read and review it, but it is not open source. See [LICENSE](LICENSE).
